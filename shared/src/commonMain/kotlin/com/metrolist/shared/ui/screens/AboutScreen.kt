@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about_play_favorite_song
+import com.metrolist.shared.generated.resources.about_fork_credit
 import com.metrolist.shared.generated.resources.app_name
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.build_type_debug
@@ -373,6 +374,14 @@ private fun AppHeaderCard(
                 fontWeight = FontWeight.Bold,
                 color = colorScheme.onSurface,
                 textAlign = TextAlign.Center,
+            )
+
+            Text(
+                text = stringResource(Res.string.about_fork_credit),
+                style = MaterialTheme.typography.bodySmall,
+                color = colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 4.dp),
             )
 
             Spacer(Modifier.height(12.dp))

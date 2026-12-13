@@ -218,6 +218,7 @@ import com.metrolist.shared.constants.SleepTimerDefaultFinishCurrentSongKey
 import com.metrolist.shared.constants.SleepTimerDefaultMinutesKey
 import com.metrolist.shared.constants.SliderTrackThicknessDpKey
 import com.metrolist.shared.constants.SlimNavBarKey
+import com.metrolist.shared.constants.SmartShuffleKey
 import com.metrolist.shared.constants.SongShareLinkKey
 import com.metrolist.shared.constants.SonosphereEnabledKey
 import com.metrolist.shared.constants.SonosphereTokenKey
@@ -397,7 +398,7 @@ class Settings(
     var materialYouEnabled by preference(true)
     var uiEnhancements by preference(true)
     var dynamicTheme by preference(true)
-    var themeMode by preference(ThemeMode.AUTO)
+    var themeMode by preference(ThemeMode.PURE_BLACK)
     var autoPureBlack by preference(AutoPureBlackKey, false)
     var selectedThemeColor by preference(0L)
     var themePaletteStyle by preference(ThemePaletteStyle.DYNAMIC)
@@ -433,7 +434,7 @@ class Settings(
     var expressiveMiniPlayerShapeMotion by preference(ExpressiveMiniPlayerShapeMotionKey, true)
 
     var miniplayerFocusMode by preference(false)
-    var miniPlayerBackgroundStyle by preference("DEFAULT")
+    var miniPlayerBackgroundStyle by preference("BLURRED_ARTWORK")
     var playerThumbnailStyle by preference(PlayerThumbnailStyle.COMPACT)
     var castEnabled by preference(CastEnabledKey, true)
     var castVolumeStep by preference(CastVolumeStepKey, 5)
@@ -442,7 +443,8 @@ class Settings(
 
     val isPlayerCastButtonVisible: Boolean
         get() = (castEnabled || deviceConnectEnabled) && showPlayerCastButton
-    var playerBackgroundStyle by preference(PlayerBackgroundStyle.SOLID)
+    var playerBackgroundStyle by preference(PlayerBackgroundStyle.LIQUID)
+    var smartShuffle by preference(SmartShuffleKey, true)
     var sliderStyle by preference(SliderStyle.DEFAULT)
     var sliderTrackThicknessDp by preference(SliderTrackThicknessDpKey, 5f)
     var playbackSpeed by preference(PlaybackSpeedKey, 1f)
@@ -486,7 +488,7 @@ class Settings(
     var multilineSongTitles by preference(MultilineSongTitlesKey, false)
     var forceBottomNavBar by preference(ForceBottomNavBarKey, false)
     var slimNavBar by preference(SlimNavBarKey, false)
-    var floatingNavBar by preference(FloatingNavBarKey, false)
+    var floatingNavBar by preference(FloatingNavBarKey, true)
     var floatingTopBar by preference(FloatingTopBarKey, false)
     var floatingSearch by preference(false)
     var voiceSearchEnabled by preference(VoiceSearchEnabledKey, true)

@@ -8,8 +8,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Bottom navigation -->
     <!-- Translators: Label for app name in the multiple app screens. -->
-    <string name="app_name" translatable="false">Metrolist</string>
-    <string name="app_name_debug" translatable="false">Metrolist Debug</string>
+    <string name="app_name" translatable="false">Midnight</string>
+    <string name="app_name_debug" translatable="false">Midnight Debug</string>
+    <!-- Translators: Credit line on the About screen naming the upstream project this app is forked from. -->
+    <string name="about_fork_credit">Based on Metrolist by MetrolistGroup · GPL-3.0</string>
+    <!-- Translators: Title of the playback setting that orders shuffled queues using listening history. -->
+    <string name="smart_shuffle">Smart shuffle</string>
+    <!-- Translators: Description of the smart shuffle playback setting. -->
+    <string name="smart_shuffle_description">Songs you usually skip or heard in the last two hours play later when you shuffle</string>
     <string name="account_menu_license" translatable="false">GPL-3.0 MetrolistGroup</string>
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->

@@ -18,6 +18,9 @@ import com.metrolist.shared.db.HistorySongCount
 import com.metrolist.shared.db.HistoryStatGroup
 import com.metrolist.shared.db.HistorySyncRow
 import com.metrolist.shared.db.HistoryTotals
+import com.metrolist.shared.db.SKIP_MIN_SONG_SECONDS
+import com.metrolist.shared.db.SKIP_THRESHOLD_MS
+import com.metrolist.shared.db.SongListeningSignal
 import com.metrolist.shared.db.entities.Event
 import com.metrolist.shared.db.entities.EventWithSong
 import com.metrolist.shared.db.entities.HistoryProvenance
@@ -55,6 +58,22 @@ interface HistoryDao {
 
     @RawQuery
     suspend fun historyStatBuckets(query: RoomRawQuery): List<HistoryBucket>
+
+    @Query(
+        "SELECT e.songId AS songId, COUNT(*) AS plays, " +
+            "SUM(CASE WHEN e.playTimeKnown AND e.playTime < $SKIP_THRESHOLD_MS AND s.duration > $SKIP_MIN_SONG_SECONDS THEN 1 ELSE 0 END) AS skips, " +
+            "MAX(e.timestamp) AS lastPlayedAt " +
+            "FROM event e JOIN song s ON s.id = e.songId WHERE e.songId IN (:songIds) GROUP BY e.songId",
+    )
+    suspend fun songListeningSignals(songIds: List<String>): List<SongListeningSignal>
+
+    @Query(
+        "SELECT e.songId AS songId, COUNT(*) AS plays, " +
+            "SUM(CASE WHEN e.playTimeKnown AND e.playTime < $SKIP_THRESHOLD_MS AND s.duration > $SKIP_MIN_SONG_SECONDS THEN 1 ELSE 0 END) AS skips, " +
+            "MAX(e.timestamp) AS lastPlayedAt " +
+            "FROM event e JOIN song s ON s.id = e.songId GROUP BY e.songId HAVING plays >= :minPlays",
+    )
+    suspend fun allSongListeningSignals(minPlays: Int): List<SongListeningSignal>
 
     @RawQuery
     suspend fun historyPlays(query: RoomRawQuery): List<HistoryPlay>

@@ -17,6 +17,8 @@ import com.metrolist.android.models.decodePersistPlayerState
 import com.metrolist.shared.api.PlaylistPage
 import com.metrolist.shared.cast.CastDevice
 import com.metrolist.shared.cast.CastState
+import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.smartShuffleOrder
 import com.metrolist.shared.deviceconnect.DcPlaybackAction
 import com.metrolist.shared.deviceconnect.DcPlaybackCommand
 import com.metrolist.shared.deviceconnect.DcSyncError
@@ -75,6 +77,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.compose.resources.getString
+import org.koin.core.context.GlobalContext
 import timber.log.Timber
 
 val LocalPlayerConnection = staticCompositionLocalOf<PlayerConnection?> { null }
@@ -1002,6 +1005,23 @@ class PlayerConnection(
     ) {
         val playableSongs = BlockedContent.filterPlayableSongs(songs)
         if (playableSongs.isEmpty()) return
+        // Smart shuffle orders a fully loaded list up front; paged playlists keep the player's shuffle.
+        if (Settings.shared.smartShuffle && playableSongs.size > 2 && playlistPage?.hasMore != true) {
+            scope.launch {
+                val ordered = smartShuffled(playableSongs)
+                playQueue(
+                    ordered,
+                    0,
+                    queueTitle,
+                    finite,
+                    shuffleModeEnabled = false,
+                    playlistPage = playlistPage,
+                    songsOnly = songsOnly,
+                    startVideo = false,
+                )
+            }
+            return
+        }
         playQueue(
             playableSongs,
             playableSongs.indices.random(),
@@ -1012,6 +1032,26 @@ class PlayerConnection(
             songsOnly = songsOnly,
             startVideo = false,
         )
+    }
+
+    private suspend fun smartShuffled(songs: List<SongItem>): List<SongItem> {
+        val signals =
+            try {
+                withContext(Dispatchers.IO) {
+                    val dao = GlobalContext.get().get<MusicDatabase>().dao()
+                    songs
+                        .map { it.id }
+                        .distinct()
+                        .chunked(SMART_SHUFFLE_QUERY_CHUNK)
+                        .flatMap { dao.songListeningSignals(it) }
+                        .associateBy { it.songId }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                emptyMap()
+            }
+        return smartShuffleOrder(songs.map { it.id }, signals, System.currentTimeMillis()).map { songs[it] }
     }
 
     fun playQueue(
@@ -1845,3 +1885,5 @@ class PlayerConnection(
         musicService?.player?.setVolume(volume)
     }
 }
+
+private const val SMART_SHUFFLE_QUERY_CHUNK = 900

@@ -15,6 +15,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.generated.resources.smart_shuffle
+import com.metrolist.shared.generated.resources.smart_shuffle_description
 import com.metrolist.shared.settings.KeepScreenOnMode
 import com.metrolist.shared.settings.LoudnessLevel
 import com.metrolist.shared.settings.ResumeOnOpenMode
@@ -132,6 +134,14 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                 description = stringResource(Res.string.keep_paused_on_song_change_description),
                 checked = settings.keepPausedOnSongChange,
             ) { settings.keepPausedOnSongChange = it }
+            if (host.platform == SettingsPlatform.ANDROID) {
+                switch(
+                    id = "smartShuffle",
+                    title = stringResource(Res.string.smart_shuffle),
+                    description = stringResource(Res.string.smart_shuffle_description),
+                    checked = settings.smartShuffle,
+                ) { settings.smartShuffle = it }
+            }
             switch(
                 id = "autoSkipOnError",
                 title = stringResource(Res.string.auto_skip_next_on_error),
