@@ -254,6 +254,7 @@ import com.metrolist.shared.ui.playback.LocalPlaybackController
 import com.metrolist.shared.ui.playback.PlaybackController
 import com.metrolist.shared.ui.playback.PlaybackControllerPlayerSession
 import com.metrolist.shared.ui.playback.PlaybackUiState
+import com.metrolist.shared.ui.player.CarModeHost
 import com.metrolist.shared.ui.player.LocalPlayerPlatform
 import com.metrolist.shared.ui.player.PlayerScreen
 import com.metrolist.shared.ui.player.collectWhilePlayerActive
@@ -2193,6 +2194,7 @@ fun MobileApp(
                         LocalPlayerSession provides playerSession,
                         LocalPlayerPlatform provides playerPlatform,
                     ) {
+                        CarModeHost()
                         BottomSheet(
                             state = sheetState,
                             modifier =

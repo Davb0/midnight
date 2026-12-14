@@ -27,6 +27,7 @@ import com.metrolist.shared.db.entities.KIND_DOWNLOAD
 import com.metrolist.shared.deviceconnect.DcSyncState
 import com.metrolist.shared.deviceconnect.DeviceConnectManager
 import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.car_mode
 import com.metrolist.shared.generated.resources.cast_keep_app_open
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.playback_pitch
@@ -62,6 +63,7 @@ import com.metrolist.shared.ui.menu.rememberDeleteUploadAction
 import com.metrolist.shared.ui.menu.songMediaMenuModel
 import com.metrolist.shared.ui.menu.tempoPitchMenuAction
 import com.metrolist.shared.ui.playback.LocalPlaybackController
+import com.metrolist.shared.ui.player.CarMode
 import com.metrolist.shared.ui.player.PlayerArtworkCrossfade
 import com.metrolist.shared.ui.player.PlayerPlatform
 import com.metrolist.shared.ui.theme.ComponentShapes
@@ -318,6 +320,16 @@ internal class MobilePlayerPlatform(
                                         icon = MetrolistIcons.Outlined.Bedtime,
                                         title = stringResource(Res.string.sleep_timer),
                                         onClick = { showSleepTimer = true },
+                                    )
+                                },
+                                playerSession?.takeIf { canUseSleepTimer }?.let {
+                                    PlayerMenuAction(
+                                        icon = MetrolistIcons.Outlined.DirectionsCar,
+                                        title = stringResource(Res.string.car_mode),
+                                        onClick = {
+                                            onDismiss()
+                                            CarMode.open()
+                                        },
                                     )
                                 },
                                 PlayerMenuAction(

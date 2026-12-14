@@ -69,6 +69,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.blocked_artists_count
+import com.metrolist.shared.generated.resources.car_mode
 import com.metrolist.shared.generated.resources.could_not_queue_download
 import com.metrolist.shared.generated.resources.disliked_song
 import com.metrolist.shared.generated.resources.download_not_found
@@ -129,6 +130,7 @@ import com.metrolist.shared.ui.navigation.NavigationBackHandler
 import com.metrolist.shared.ui.navigation.acceptsInput
 import com.metrolist.shared.ui.navigation.blockInput
 import com.metrolist.shared.ui.navigation.rememberNavigationMotion
+import com.metrolist.shared.ui.player.CarMode
 import com.metrolist.shared.ui.theme.ComponentShapes
 import com.metrolist.shared.utils.formatPlaybackSpeed
 import com.metrolist.shared.viewmodels.PlayerViewModel
@@ -595,6 +597,16 @@ fun PlayerMenu(
                                                     icon = MetrolistIcons.Outlined.Bedtime,
                                                     title = stringResource(Res.string.sleep_timer),
                                                     onClick = { showSleepTimer = true },
+                                                )
+                                            },
+                                            playerSession?.takeUnless { isGuest || isTv }?.let {
+                                                PlayerMenuAction(
+                                                    icon = MetrolistIcons.Outlined.DirectionsCar,
+                                                    title = stringResource(Res.string.car_mode),
+                                                    onClick = {
+                                                        onDismiss()
+                                                        CarMode.open()
+                                                    },
                                                 )
                                             },
                                         ),

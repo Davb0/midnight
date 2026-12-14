@@ -20,6 +20,10 @@
     <string name="always_skipped">Always skipped</string>
     <!-- Translators: Subtitle of the Always skipped playlist in the library. -->
     <string name="library_always_skipped_songs">Songs you skip most of the time</string>
+    <!-- Translators: Name of the simplified full-screen player with very large buttons for use while driving. -->
+    <string name="car_mode">Car mode</string>
+    <!-- Translators: Hint at the bottom of Car mode explaining the skip gesture. -->
+    <string name="car_mode_swipe_hint">Swipe anywhere left or right to skip</string>
     <string name="account_menu_license" translatable="false">GPL-3.0 MetrolistGroup</string>
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->
