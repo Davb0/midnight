@@ -56,6 +56,7 @@ internal val navigationSavedStateConfiguration =
                     subclass(Screen.Statistics::class, Screen.Statistics.serializer())
                     subclass(Screen.Wrapped::class, Screen.Wrapped.serializer())
                     subclass(Screen.Friends::class, Screen.Friends.serializer())
+                    subclass(Screen.PromptPlaylist::class, Screen.PromptPlaylist.serializer())
                     subclass(Screen.StatisticsDetail::class, Screen.StatisticsDetail.serializer())
                     subclass(Screen.Recognition::class, Screen.Recognition.serializer())
                     subclass(Screen.RecognitionHistory::class, Screen.RecognitionHistory.serializer())

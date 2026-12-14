@@ -54,6 +54,90 @@
         <item quantity="one">%1$d day of music</item>
         <item quantity="other">%1$d days of music</item>
     </plurals>
+    <!-- Translators: Setting that keeps the user's most played songs downloaded automatically. -->
+    <string name="offline_autopilot">Offline autopilot</string>
+    <!-- Translators: Description of the setting that keeps the most played songs downloaded. -->
+    <string name="offline_autopilot_desc">Keep your 50 most played songs from the last 3 months downloaded, on Wi-Fi only</string>
+    <!-- Translators: Queue button that reorders upcoming songs so the same artist does not play twice in a row. -->
+    <string name="queue_smart_shuffle">Smart shuffle</string>
+    <!-- Translators: Title of a game where a short clip plays and the user picks which song it is. -->
+    <string name="quiz_title">Guess the song</string>
+    <!-- Translators: Explanation shown before the guess-the-song game starts. -->
+    <string name="quiz_intro">A few seconds of one of your most played songs. Pick the right one, fast answers score more.</string>
+    <!-- Translators: Button that starts the guess-the-song game. -->
+    <string name="quiz_start">Start</string>
+    <!-- Translators: Round counter in the guess-the-song game. %1$d is the current round, %2$d the number of rounds. -->
+    <string name="quiz_round">Round %1$d of %2$d</string>
+    <!-- Translators: The user's current score in the guess-the-song game. -->
+    <string name="quiz_score">%1$d points</string>
+    <!-- Translators: The user's best score ever in the guess-the-song game. -->
+    <string name="quiz_best">Best: %1$d</string>
+    <!-- Translators: Shown when the user picked the right song. -->
+    <string name="quiz_correct">Correct!</string>
+    <!-- Translators: Shown when the user picked the wrong song. %1$s is the right song's title. -->
+    <string name="quiz_wrong">It was %1$s</string>
+    <!-- Translators: Title of the results after the guess-the-song game ends. -->
+    <string name="quiz_done">Game over</string>
+    <!-- Translators: Shown with the final score when it beats the previous best. -->
+    <string name="quiz_new_best">New best score!</string>
+    <!-- Translators: How many songs the user guessed right. %1$d right answers out of %2$d. -->
+    <string name="quiz_right_count">%1$d of %2$d right</string>
+    <!-- Translators: Button that starts another round of the guess-the-song game. -->
+    <string name="quiz_play_again">Play again</string>
+    <!-- Translators: Shown when the user has not listened to enough songs to play the game. -->
+    <string name="quiz_not_enough">Listen to a few more songs first. The game needs at least 8 songs from your history.</string>
+    <!-- Translators: Button that closes the guess-the-song game. -->
+    <string name="quiz_close">Close</string>
+    <!-- Translators: Title of the screen where an AI makes a playlist from a typed description. -->
+    <string name="prompt_playlist_title">Make a playlist</string>
+    <!-- Translators: Explanation at the top of the AI playlist screen. -->
+    <string name="prompt_playlist_intro">Describe a mood, a moment or a sound. The AI picks the songs and Midnight finds them for you.</string>
+    <!-- Translators: Label of the text field where the user describes the playlist they want. -->
+    <string name="prompt_playlist_field">What should it sound like?</string>
+    <!-- Translators: Example prompt the user can tap to fill in the AI playlist text field. -->
+    <string name="prompt_playlist_example_drive">Late-night drive through the city</string>
+    <!-- Translators: Example prompt the user can tap to fill in the AI playlist text field. -->
+    <string name="prompt_playlist_example_rain">Rainy Sunday morning, slow and warm</string>
+    <!-- Translators: Example prompt the user can tap to fill in the AI playlist text field. -->
+    <string name="prompt_playlist_example_gym">Gym session, no slow songs</string>
+    <!-- Translators: Example prompt the user can tap to fill in the AI playlist text field. -->
+    <string name="prompt_playlist_example_newer">Like my favourite artists, but newer</string>
+    <!-- Translators: Switch that sends the user's most played artists to the AI so the playlist fits their taste. -->
+    <string name="prompt_playlist_use_taste">Lean on my top artists</string>
+    <!-- Translators: Button that asks the AI to make the playlist. -->
+    <string name="prompt_playlist_make">Make it</string>
+    <!-- Translators: Shown while the AI is choosing songs. -->
+    <string name="prompt_playlist_thinking">Picking songs…</string>
+    <!-- Translators: Progress while suggested songs are looked up. %1$d is how many are done, %2$d the total. -->
+    <string name="prompt_playlist_matching">Finding songs %1$d of %2$d</string>
+    <!-- Translators: Shown under a finished AI playlist when some suggested songs could not be found. -->
+    <plurals name="prompt_playlist_missing">
+        <item quantity="one">%1$d suggested song couldn't be found</item>
+        <item quantity="other">%1$d suggested songs couldn't be found</item>
+    </plurals>
+    <!-- Translators: How many AI playlists the user can still make today. -->
+    <plurals name="prompt_playlist_remaining">
+        <item quantity="one">%1$d prompt left today</item>
+        <item quantity="other">%1$d prompts left today</item>
+    </plurals>
+    <!-- Translators: Button that saves the AI playlist to the library. -->
+    <string name="prompt_playlist_save">Save playlist</string>
+    <!-- Translators: Button that opens the AI playlist after it was saved to the library. -->
+    <string name="prompt_playlist_open">Open playlist</string>
+    <!-- Translators: Button that clears the result and goes back to typing a new prompt. -->
+    <string name="prompt_playlist_again">New prompt</string>
+    <!-- Translators: Name used for an AI playlist when the AI gives no name. -->
+    <string name="prompt_playlist_default_name">Prompt playlist</string>
+    <!-- Translators: Shown on the AI playlist screen when the user is not in a friends group yet. -->
+    <string name="prompt_playlist_needs_group">Prompt playlists run on your friends server. Start or join a group first, even a group of one.</string>
+    <!-- Translators: Button that opens the Friends screen from the AI playlist screen. -->
+    <string name="prompt_playlist_open_friends">Open Friends</string>
+    <!-- Translators: Error when the user has made the maximum number of AI playlists today. -->
+    <string name="prompt_playlist_daily_limit">You've used all your prompts for today. Try again tomorrow.</string>
+    <!-- Translators: Error when the AI could not make a playlist from the prompt. -->
+    <string name="prompt_playlist_ai_unavailable">The AI couldn't make that one. Try wording it differently.</string>
+    <!-- Translators: Error when none of the songs the AI suggested could be found. -->
+    <string name="prompt_playlist_none_found">None of the suggested songs could be found. Try another prompt.</string>
     <!-- Translators: Title of the screen for sharing music with a small group of friends. -->
     <string name="friends">Friends</string>
     <!-- Translators: Explanation shown before joining a friends group. -->

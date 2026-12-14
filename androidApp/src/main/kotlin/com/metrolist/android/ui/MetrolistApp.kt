@@ -261,6 +261,7 @@ import com.metrolist.shared.db.isHistoryPlaylistId
 import com.metrolist.shared.deviceconnect.DeviceConnectPairingHost
 import com.metrolist.shared.friends.FriendsHost
 import com.metrolist.shared.friends.FriendsScreen
+import com.metrolist.shared.friends.PromptPlaylistScreen
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_login
 import com.metrolist.shared.generated.resources.action_not_now
@@ -289,6 +290,7 @@ import com.metrolist.shared.generated.resources.mysterious_fourth_tab_descriptio
 import com.metrolist.shared.generated.resources.offline_mode
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.profile
+import com.metrolist.shared.generated.resources.prompt_playlist_title
 import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.generated.resources.update_pending
 import com.metrolist.shared.generated.resources.updates_action
@@ -1608,6 +1610,16 @@ fun MetrolistApp(
                                                         }
                                                     }
                                                     if (displayedTopBarRoute == Screen.Home && !useDesktopUi) {
+                                                        TopBarIconButton(
+                                                            floating = useFloatingTopBar,
+                                                            onClick = { navigator.navigate(Screen.PromptPlaylist) },
+                                                        ) {
+                                                            Icon(
+                                                                MetrolistIcons.Outlined.AutoAwesome,
+                                                                contentDescription = stringResource(Res.string.prompt_playlist_title),
+                                                                modifier = Modifier.size(24.dp),
+                                                            )
+                                                        }
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
                                                             onClick = { navigator.navigate(Screen.Friends) },
@@ -2999,6 +3011,17 @@ fun getEntryProvider(
                 playbackController = LocalPlaybackController.current,
                 onBack = { navigator.goBack() },
                 onOpenAlbum = { albumId -> navigator.navigate(Screen.Album(albumId)) },
+                bottomContentPadding = LocalMiniPlayerBottomInset.current,
+            )
+        }
+
+        entry<Screen.PromptPlaylist>(metadata = navTabMetadata) {
+            PromptPlaylistScreen(
+                database = koinInject<MusicDatabase>(),
+                playbackController = LocalPlaybackController.current,
+                onBack = { navigator.goBack() },
+                onOpenFriends = { navigator.navigate(Screen.Friends) },
+                onOpenPlaylist = { id, _ -> navigator.navigate(Screen.Playlist(id)) },
                 bottomContentPadding = LocalMiniPlayerBottomInset.current,
             )
         }

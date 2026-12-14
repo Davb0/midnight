@@ -67,6 +67,7 @@ import com.metrolist.shared.api.lastfm.LastFmGalleryBrowser
 import com.metrolist.shared.auth.AuthManager
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.checkAndroidDatabaseVersion
+import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.discord.DiscordRpcManager
 import com.metrolist.shared.discord.DiscordTokenStore
 import com.metrolist.shared.discord.observeDiscordInitialization
@@ -92,6 +93,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -496,6 +498,26 @@ class App :
                 startupMaintenanceDue(Settings.shared.androidLastTrackedPlaylistSync, now, TRACKED_PLAYLIST_SYNC_INTERVAL_MS)
             ) {
                 if (get<SongDownloadManager>().syncTrackedPlaylists()) Settings.shared.androidLastTrackedPlaylistSync = now
+            }
+        }
+        get<CoroutineScope>().launch(Dispatchers.IO) {
+            val now = System.currentTimeMillis()
+            val network = PlaybackNetworkStateStore.current
+            if (Settings.shared.offlineAutopilot &&
+                network.connected &&
+                !network.isCellular &&
+                startupMaintenanceDue(Settings.shared.offlineAutopilotLastRun, now, OFFLINE_AUTOPILOT_INTERVAL_MS)
+            ) {
+                val since = now - OFFLINE_AUTOPILOT_WINDOW_MS
+                val songs =
+                    get<MusicDatabase>()
+                        .dao()
+                        .mostPlayedSongs(since, OFFLINE_AUTOPILOT_SONGS)
+                        .first()
+                        .map { it.toSongItem() }
+                        .filterNot { it.isLocal }
+                get<SongDownloadManager>().downloadAll(songs)
+                Settings.shared.offlineAutopilotLastRun = now
             }
         }
         get<CoroutineScope>().launch {

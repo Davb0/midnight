@@ -144,6 +144,7 @@ import com.metrolist.shared.generated.resources.repeat_mode_one
 import com.metrolist.shared.generated.resources.saved_to_library
 import com.metrolist.shared.generated.resources.select_all
 import com.metrolist.shared.generated.resources.select_track_by_artist
+import com.metrolist.shared.generated.resources.queue_smart_shuffle
 import com.metrolist.shared.generated.resources.shuffle
 import com.metrolist.shared.generated.resources.suggested_tracks
 import com.metrolist.shared.generated.resources.undo
@@ -253,6 +254,8 @@ sealed class QueueEvent {
 
     data object ToggleShuffle : QueueEvent()
 
+    data object SmartShuffle : QueueEvent()
+
     data object CycleRepeat : QueueEvent()
 
     data object ToggleSleepTimer : QueueEvent()
@@ -268,6 +271,25 @@ sealed class QueueEvent {
     data object CollapseToolbar : QueueEvent()
 
     data object Dismiss : QueueEvent()
+}
+
+/** Shuffles the upcoming songs so the same artist rarely plays twice in a row. */
+fun spreadArtists(tracks: List<QueueTrack>): List<QueueTrack> {
+    val remaining = tracks.shuffled().toMutableList()
+    val result = ArrayList<QueueTrack>(tracks.size)
+    while (remaining.isNotEmpty()) {
+        val recent = result.takeLast(2).map { it.artist.lowercase() }
+        val counts = remaining.groupingBy { it.artist.lowercase() }.eachCount()
+        // Placing the artist with the most songs left first keeps the end of the queue from clumping.
+        val pick =
+            remaining
+                .filter { it.artist.lowercase() !in recent }
+                .ifEmpty { remaining }
+                .maxBy { counts.getValue(it.artist.lowercase()) }
+        result += pick
+        remaining.remove(pick)
+    }
+    return result
 }
 
 data class QueueTrack(
@@ -1007,6 +1029,20 @@ private fun QueueBottomToolbar(
                         Icon(
                             imageVector = MetrolistIcons.Outlined.Bedtime,
                             contentDescription = sleepTimerContentDescription(sleepTimerState),
+                            tint = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    IconButton(
+                        onClick = {
+                            hapticManager.perform(HapticEvent.PRESS)
+                            onEvent(QueueEvent.SmartShuffle)
+                        },
+                        modifier = Modifier.size(48.dp).tvFocusHighlight(CircleShape, scale = 1f),
+                        shapes = IconButtonDefaults.shapes(),
+                    ) {
+                        Icon(
+                            imageVector = MetrolistIcons.Outlined.AutoAwesome,
+                            contentDescription = stringResource(Res.string.queue_smart_shuffle),
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
                     }
@@ -1924,6 +1960,15 @@ fun QueueScreen(
 
                 QueueEvent.ToggleShuffle -> {
                     viewModel.toggleShuffle()
+                }
+
+                QueueEvent.SmartShuffle -> {
+                    val queued = tracks.filter { !it.isSuggested && it.entryKey >= 0 }
+                    val current = queued.indexOfFirst { it.entryKey == currentEntryKey }
+                    val upcoming = queued.drop(current + 1)
+                    if (upcoming.size > 1) {
+                        viewModel.reorderQueueEntries((queued.take(current + 1) + spreadArtists(upcoming)).map(QueueTrack::entryKey))
+                    }
                 }
 
                 QueueEvent.CycleRepeat -> {

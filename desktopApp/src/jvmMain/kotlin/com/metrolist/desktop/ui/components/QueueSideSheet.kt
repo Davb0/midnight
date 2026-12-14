@@ -48,6 +48,7 @@ import com.metrolist.shared.ui.player.QueueEvent
 import com.metrolist.shared.ui.player.QueueScreen
 import com.metrolist.shared.ui.player.QueueScreenState
 import com.metrolist.shared.ui.player.QueueTrack
+import com.metrolist.shared.ui.player.spreadArtists
 import com.metrolist.shared.utils.formatQueueDuration
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -297,6 +298,17 @@ internal fun DesktopQueueContent(
 
                         QueueEvent.ToggleShuffle -> {
                             PlayerState.toggleShuffle()
+                        }
+
+                        QueueEvent.SmartShuffle -> {
+                            val entries = queueState.entries
+                            val current = queueState.currentIndex
+                            val upcoming = tracks.filter { !it.isSuggested && it.entryKey >= 0 && it.queueIndex > current }
+                            if (upcoming.size > 1 && current >= 0) {
+                                val indexOf = entries.withIndex().associate { it.value.key to it.index }
+                                val spread = spreadArtists(upcoming).map { indexOf.getValue(it.entryKey) }
+                                PlayerState.reorderQueue((0..current).toList() + spread)
+                            }
                         }
 
                         QueueEvent.CycleRepeat -> {

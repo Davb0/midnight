@@ -377,6 +377,14 @@ internal fun SettingsUiRegistryBuilder.registerPlaybackSettings(host: SharedSett
                     settings.autoDownloadOnLike = enabled
                 }
             }
+            if (host.platform == SettingsPlatform.ANDROID) {
+                switch(
+                    id = "offlineAutopilot",
+                    title = stringResource(Res.string.offline_autopilot),
+                    description = stringResource(Res.string.offline_autopilot_desc),
+                    checked = settings.offlineAutopilot,
+                ) { settings.offlineAutopilot = it }
+            }
             if (host.platform != SettingsPlatform.IOS) {
                 switch(
                     id = "autoDownloadSavedCollections",

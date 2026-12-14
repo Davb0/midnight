@@ -102,6 +102,7 @@ import com.metrolist.shared.generated.resources.friends_takes
 import com.metrolist.shared.generated.resources.friends_taste_match
 import com.metrolist.shared.generated.resources.friends_you
 import com.metrolist.shared.generated.resources.friends_your_name
+import com.metrolist.shared.generated.resources.quiz_title
 import com.metrolist.shared.model.ArtistTiny
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.settings.Settings
@@ -182,12 +183,23 @@ fun FriendsScreen(
     bottomContentPadding: Dp = 0.dp,
 ) {
     var member by remember { mutableStateOf(FriendsClient.isMember) }
+    var quizOpen by remember { mutableStateOf(false) }
+    if (quizOpen && playbackController != null) {
+        GuessTheSongQuiz(database, playbackController, onDismiss = { quizOpen = false })
+    }
     Column(modifier.fillMaxSize()) {
         TopAppBar(
             title = { Text(stringResource(Res.string.friends)) },
             navigationIcon = {
                 IconButton(onClick = onBack) {
                     Icon(MetrolistIcons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.back))
+                }
+            },
+            actions = {
+                if (playbackController != null) {
+                    IconButton(onClick = { quizOpen = true }) {
+                        Icon(MetrolistIcons.Filled.MusicNote, contentDescription = stringResource(Res.string.quiz_title))
+                    }
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),

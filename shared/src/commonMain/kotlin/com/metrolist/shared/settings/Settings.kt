@@ -115,6 +115,9 @@ import com.metrolist.shared.constants.FriendsMemberIdKey
 import com.metrolist.shared.constants.FriendsNameKey
 import com.metrolist.shared.constants.FriendsServerUrlKey
 import com.metrolist.shared.constants.FriendsShareListeningKey
+import com.metrolist.shared.constants.OfflineAutopilotKey
+import com.metrolist.shared.constants.OfflineAutopilotLastRunKey
+import com.metrolist.shared.constants.QuizBestScoreKey
 import com.metrolist.shared.constants.FriendsTokenKey
 import com.metrolist.shared.constants.GitHubNTransformConfigUrlKey
 import com.metrolist.shared.constants.GitHubNTransformEnabledKey
@@ -459,6 +462,9 @@ class Settings(
     var friendsInvite by preference(FriendsInviteKey, "")
     var friendsName by preference(FriendsNameKey, "")
     var friendsShareListening by preference(FriendsShareListeningKey, true)
+    var quizBestScore by preference(QuizBestScoreKey, 0)
+    var offlineAutopilot by preference(OfflineAutopilotKey, false)
+    var offlineAutopilotLastRun by preference(OfflineAutopilotLastRunKey, 0L)
     var sliderStyle by preference(SliderStyle.DEFAULT)
     var sliderTrackThicknessDp by preference(SliderTrackThicknessDpKey, 5f)
     var playbackSpeed by preference(PlaybackSpeedKey, 1f)

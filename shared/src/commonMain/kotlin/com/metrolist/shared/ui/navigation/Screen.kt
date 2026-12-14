@@ -49,6 +49,9 @@ sealed class Screen : NavKey {
     data object Friends : Screen()
 
     @Serializable
+    data object PromptPlaylist : Screen()
+
+    @Serializable
     data class StatisticsDetail(
         val detail: String,
         val period: String,

@@ -125,6 +125,7 @@ import com.metrolist.shared.deviceconnect.DeviceConnectManager
 import com.metrolist.shared.deviceconnect.DeviceConnectPairingHost
 import com.metrolist.shared.friends.FriendsHost
 import com.metrolist.shared.friends.FriendsScreen
+import com.metrolist.shared.friends.PromptPlaylistScreen
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.account
 import com.metrolist.shared.generated.resources.action_login
@@ -167,6 +168,7 @@ import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.playback_error_no_playable_stream
 import com.metrolist.shared.generated.resources.playback_error_unable_to_play_link
 import com.metrolist.shared.generated.resources.playlist_cover_updated
+import com.metrolist.shared.generated.resources.prompt_playlist_title
 import com.metrolist.shared.generated.resources.queue
 import com.metrolist.shared.generated.resources.queued_downloads
 import com.metrolist.shared.generated.resources.removed_downloads
@@ -983,6 +985,13 @@ fun MobileApp(
                                             )
                                         }
                                     }
+                                    IconButton(onClick = { open(MobileRoute.PromptPlaylist) }, shapes = IconButtonDefaults.shapes()) {
+                                        Icon(
+                                            MetrolistIcons.Outlined.AutoAwesome,
+                                            contentDescription = stringResource(Res.string.prompt_playlist_title),
+                                            modifier = Modifier.size(24.dp),
+                                        )
+                                    }
                                     IconButton(onClick = { open(MobileRoute.Friends) }, shapes = IconButtonDefaults.shapes()) {
                                         Icon(
                                             MetrolistIcons.Filled.Groups,
@@ -1428,6 +1437,18 @@ fun MobileApp(
                                     playbackController = playbackController,
                                     onBack = ::back,
                                     onOpenAlbum = { open(MobileRoute.Album(it, "")) },
+                                    bottomContentPadding = playerContentPadding,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
+
+                            MobileRoute.PromptPlaylist -> {
+                                PromptPlaylistScreen(
+                                    database = database,
+                                    playbackController = playbackController,
+                                    onBack = ::back,
+                                    onOpenFriends = { open(MobileRoute.Friends) },
+                                    onOpenPlaylist = { id, name -> open(MobileRoute.Playlist(id = id, title = name)) },
                                     bottomContentPadding = playerContentPadding,
                                     modifier = Modifier.fillMaxSize(),
                                 )
