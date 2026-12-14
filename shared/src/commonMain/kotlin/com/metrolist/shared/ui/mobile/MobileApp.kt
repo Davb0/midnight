@@ -1416,7 +1416,6 @@ fun MobileApp(
                                     playbackController = playbackController,
                                     onBack = ::back,
                                     onExport = onExportStatistics,
-                                    exportLabel = stringResource(Res.string.share),
                                     bottomContentPadding = playerContentPadding,
                                     showBackButton = true,
                                     onHomeCardRetired = { scope.launch { snackbarHostState.showSnackbar(it) } },

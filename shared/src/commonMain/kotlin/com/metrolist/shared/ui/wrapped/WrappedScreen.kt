@@ -131,7 +131,6 @@ import com.metrolist.shared.db.wrappedStatisticsSnapshot
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.days
-import com.metrolist.shared.generated.resources.logo
 import com.metrolist.shared.generated.resources.n_album
 import com.metrolist.shared.generated.resources.n_artist
 import com.metrolist.shared.generated.resources.n_song
@@ -153,15 +152,9 @@ import com.metrolist.shared.generated.resources.wrapped_listening_age_eyebrow
 import com.metrolist.shared.generated.resources.wrapped_listening_age_headline
 import com.metrolist.shared.generated.resources.wrapped_longest_session
 import com.metrolist.shared.generated.resources.wrapped_longest_streak
-import com.metrolist.shared.generated.resources.wrapped_measured_time
 import com.metrolist.shared.generated.resources.wrapped_minutes_listened
 import com.metrolist.shared.generated.resources.wrapped_peak_hour
-import com.metrolist.shared.generated.resources.wrapped_share_history_note
-import com.metrolist.shared.generated.resources.wrapped_share_lastfm_failed
-import com.metrolist.shared.generated.resources.wrapped_share_lastfm_included
-import com.metrolist.shared.generated.resources.wrapped_share_lastfm_loading
-import com.metrolist.shared.generated.resources.wrapped_share_summary
-import com.metrolist.shared.generated.resources.wrapped_share_sync_failed
+import com.metrolist.shared.generated.resources.wrapped_share_story
 import com.metrolist.shared.generated.resources.wrapped_soundtrack
 import com.metrolist.shared.generated.resources.wrapped_summary
 import com.metrolist.shared.generated.resources.wrapped_sync_failed
@@ -187,10 +180,8 @@ import com.metrolist.shared.ui.screens.statisticsDuration
 import com.metrolist.shared.ui.screens.statisticsPlayCountDuration
 import com.metrolist.shared.ui.statistics.StatisticsDateRange
 import com.metrolist.shared.ui.statistics.StatisticsPeriodMode
-import com.metrolist.shared.ui.statistics.StatisticsShareDialog
 import com.metrolist.shared.ui.statistics.epochRange
 import com.metrolist.shared.ui.statistics.rememberStatisticsFormatter
-import com.metrolist.shared.ui.statistics.statisticsDateRangeLabel
 import com.metrolist.shared.ui.utils.DragScrollableGrid
 import com.metrolist.shared.ui.utils.desktopArrowScroll
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
@@ -213,7 +204,6 @@ import kotlinx.datetime.daysUntil
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.todayIn
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
@@ -314,7 +304,6 @@ fun WrappedScreen(
     playbackController: PlaybackController,
     onBack: () -> Unit,
     onExport: suspend (ImageBitmap) -> Boolean,
-    exportLabel: String,
     desktopLayout: Boolean = false,
     bottomContentPadding: Dp = 0.dp,
     showBackButton: Boolean = false,
@@ -453,34 +442,10 @@ fun WrappedScreen(
                     range,
                     playbackController,
                     onExport,
-                    exportLabel,
                     desktopLayout,
                     bottomContentPadding,
                     onBack,
                     showBackButton,
-                    listOfNotNull(
-                        stringResource(Res.string.wrapped_share_history_note),
-                        stringResource(Res.string.wrapped_share_sync_failed).takeIf { syncFailed },
-                        when {
-                            lastFmLoading || (lastFmLoaded && appliedLastFm !== lastFm) -> {
-                                stringResource(
-                                    Res.string.wrapped_share_lastfm_loading,
-                                )
-                            }
-
-                            lastFmFailed -> {
-                                stringResource(Res.string.wrapped_share_lastfm_failed)
-                            }
-
-                            lastFmLoaded -> {
-                                stringResource(Res.string.wrapped_share_lastfm_included)
-                            }
-
-                            else -> {
-                                null
-                            }
-                        },
-                    ).joinToString("\n"),
                     onHomeCardRetired,
                 )
             }
@@ -507,12 +472,10 @@ private fun WrappedReport(
     range: StatisticsDateRange,
     playbackController: PlaybackController,
     onExport: suspend (ImageBitmap) -> Boolean,
-    exportLabel: String,
     desktopLayout: Boolean,
     bottomContentPadding: Dp,
     onBack: () -> Unit,
     showBackButton: Boolean,
-    shareFooter: String,
     onHomeCardRetired: (message: String) -> Unit,
 ) {
     val formatter = rememberStatisticsFormatter()
@@ -702,23 +665,16 @@ private fun WrappedReport(
         }
     }
     val motionEnabled = wrappedMotionEnabled()
-    var sharing by rememberSaveable { mutableStateOf(false) }
+    var storyCard by remember { mutableStateOf<WrappedStoryCard?>(null) }
     val title = stringResource(Res.string.wrapped_year, range.start.year.toString())
-    val dateLabel = statisticsDateRangeLabel(range)
     val measuredPlays = snapshot.songs.sumOf { it.measuredPlayCount }
-    if (sharing) {
-        StatisticsShareDialog(
-            state = state,
-            period = dateLabel,
-            summary = "",
-            exportLabel = exportLabel,
+    storyCard?.let { card ->
+        WrappedStorySheet(
+            snapshot = snapshot,
+            year = range.start.year,
+            initialCard = card,
             onExport = onExport,
-            onDismiss = { sharing = false },
-            title = title,
-            timeLabel = stringResource(Res.string.wrapped_measured_time),
-            imageColors = wrappedShareColors(),
-            logo = painterResource(Res.drawable.logo),
-            footer = shareFooter,
+            onDismiss = { storyCard = null },
         )
     }
     val scope = rememberCoroutineScope()
@@ -752,10 +708,10 @@ private fun WrappedReport(
                         overflow = TextOverflow.Ellipsis,
                     )
                     WrappedSoundtrackButton(soundtrack, foreground, MaterialTheme.colorScheme.surface)
-                    FilledTonalButton(onClick = { sharing = true }, shapes = ButtonDefaults.shapes()) {
+                    FilledTonalButton(onClick = { storyCard = WrappedStoryCard.MINUTES }, shapes = ButtonDefaults.shapes()) {
                         Icon(MetrolistIcons.Outlined.Share, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(Res.string.wrapped_share_summary))
+                        Text(stringResource(Res.string.wrapped_share_story))
                     }
                 }
                 val grid = rememberLazyGridState()
@@ -788,7 +744,7 @@ private fun WrappedReport(
                                     true,
                                     motionEnabled,
                                     Modifier.padding(28.dp),
-                                ) { sharing = true }
+                                ) { storyCard = chapter.storyCard() }
                             }
                         }
                     }
@@ -901,7 +857,7 @@ private fun WrappedReport(
                                 .heightIn(min = maxHeight)
                                 .padding(start = 24.dp, top = topInset + 72.dp, end = 24.dp, bottom = bottomInset + 32.dp),
                             { page - pager.currentPage - pager.currentPageOffsetFraction },
-                        ) { sharing = true }
+                        ) { storyCard = chapters[page].storyCard() }
                     }
                 }
             }
@@ -916,6 +872,9 @@ private fun WrappedReport(
                     }
                 }
                 WrappedChapterRail(chapters.size, pager.currentPage, { progress.value }, Modifier.weight(1f)) { moveTo(it) }
+                IconButton(onClick = { storyCard = current.storyCard() }) {
+                    Icon(MetrolistIcons.Outlined.Share, stringResource(Res.string.wrapped_share_story))
+                }
                 WrappedSoundtrackButton(soundtrack, foreground, palette.background)
             }
         }
@@ -1559,6 +1518,7 @@ private fun WrappedLeaders(
             else -> state.albums
         }
     val lead = items.firstOrNull() ?: return
+    val photocards = wrappedStoryArtists(snapshot).take(3)
     val (byline, plays, timeMs) =
         when (chapter) {
             WrappedChapter.TRACKS -> snapshot.songs.first().let { Triple(it.artists, it.playCount, it.playTimeMs) }
@@ -1611,21 +1571,16 @@ private fun WrappedLeaders(
             }
 
             WrappedChapter.ARTISTS -> {
-                WrappedShapedArtwork(
-                    lead,
-                    MaterialShapes.Cookie9Sided,
-                    visible,
-                    motionEnabled,
-                    Modifier.size(side * 0.66f),
-                    turnMillis = 24_000,
-                )
+                WrappedPhotocardFan(photocards, visible, motionEnabled, side)
             }
 
             else -> {
                 WrappedRecordSleeve(lead, palette, visible, motionEnabled, side)
             }
         }
-        WrappedRankBadge(formatter.number(1), palette, visible, motionEnabled, Modifier.size(side * 0.22f).align(Alignment.TopEnd))
+        if (chapter != WrappedChapter.ARTISTS) {
+            WrappedRankBadge(formatter.number(1), palette, visible, motionEnabled, Modifier.size(side * 0.22f).align(Alignment.TopEnd))
+        }
     }
     if (chapter != WrappedChapter.ARTISTS) {
         WrappedSticker(sticker, palette, visible, motionEnabled, Modifier.semantics { heading() })
@@ -1641,7 +1596,9 @@ private fun WrappedLeaders(
         visible,
         motionEnabled,
     )
-    WrappedRankings(items.drop(1).take(4), 2, palette, visible, motionEnabled)
+    // The artist photocards already show the top three, so that list continues from the fourth.
+    val listed = if (chapter == WrappedChapter.ARTISTS) 3 else 1
+    WrappedRankings(items.drop(listed).take(4), listed + 1, palette, visible, motionEnabled)
 }
 
 /** An album sleeve with its record sliding out to the end side, kept inside the stage. */
@@ -1891,6 +1848,6 @@ private fun WrappedSummary(
     ) {
         Icon(MetrolistIcons.Outlined.Share, null)
         Spacer(Modifier.width(10.dp))
-        Text(stringResource(Res.string.wrapped_share_summary), style = wrappedLabelStyle(), maxLines = 1)
+        Text(stringResource(Res.string.wrapped_share_story), style = wrappedLabelStyle(), maxLines = 1)
     }
 }

@@ -24,6 +24,36 @@
     <string name="car_mode">Car mode</string>
     <!-- Translators: Hint at the bottom of Car mode explaining the skip gesture. -->
     <string name="car_mode_swipe_hint">Swipe anywhere left or right to skip</string>
+    <!-- Translators: Button and title for sharing a Wrapped card as a story image on Instagram, WhatsApp and similar apps. -->
+    <string name="wrapped_share_story">Share to story</string>
+    <!-- Translators: Small header on a shared Wrapped story image. %1$s is the app name. -->
+    <string name="wrapped_story_brand">%1$s Wrapped</string>
+    <!-- Translators: Footer on a shared Wrapped story image. %1$s is the app name. -->
+    <string name="wrapped_story_footer">Made on %1$s</string>
+    <!-- Translators: Text above the total listening minutes on a Wrapped story image, written by the user about themselves. -->
+    <string name="wrapped_story_listened">I listened for</string>
+    <!-- Translators: Heading of the Wrapped story image with the user's most played artists. -->
+    <string name="wrapped_story_top_artists">My top artists</string>
+    <!-- Translators: Heading of the Wrapped story image with the user's most played songs. -->
+    <string name="wrapped_story_top_songs">My songs on repeat</string>
+    <!-- Translators: Option for the Wrapped story image that shows listening minutes. -->
+    <string name="wrapped_story_minutes_tab">Minutes</string>
+    <!-- Translators: Option for the Wrapped story image that shows the top artists. -->
+    <string name="wrapped_story_artists_tab">Top artists</string>
+    <!-- Translators: Option for the Wrapped story image that shows the top songs. -->
+    <string name="wrapped_story_songs_tab">Top songs</string>
+    <!-- Translators: Hint under the Share to story button. -->
+    <string name="wrapped_story_hint">In the share menu, pick Instagram and then Story, or any other app.</string>
+    <!-- Translators: Unit under the big listening-minutes number on a Wrapped story image; the number is shown separately. -->
+    <plurals name="wrapped_story_minutes_unit">
+        <item quantity="one">minute</item>
+        <item quantity="other">minutes</item>
+    </plurals>
+    <!-- Translators: Line on a Wrapped story image. %1$d is how many whole days of music the user listened to. -->
+    <plurals name="wrapped_story_days">
+        <item quantity="one">%1$d day of music</item>
+        <item quantity="other">%1$d days of music</item>
+    </plurals>
     <!-- Translators: Title of the screen for sharing music with a small group of friends. -->
     <string name="friends">Friends</string>
     <!-- Translators: Explanation shown before joining a friends group. -->

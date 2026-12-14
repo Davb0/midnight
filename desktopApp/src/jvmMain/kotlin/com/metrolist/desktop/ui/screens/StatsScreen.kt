@@ -100,7 +100,6 @@ fun StatsScreen() {
             playbackController = LocalPlaybackController.current,
             onBack = { showWrapped = false },
             onExport = { saveImage(it, exportLabel, "metrolist-wrapped.png") },
-            exportLabel = exportLabel,
             desktopLayout = true,
         )
         return

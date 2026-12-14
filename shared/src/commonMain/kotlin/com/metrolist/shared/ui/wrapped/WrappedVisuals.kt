@@ -93,8 +93,6 @@ import com.metrolist.shared.ui.haptics.HapticEvent
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.screens.StatisticsItem
-import com.metrolist.shared.ui.statistics.StatisticsImageColors
-import com.metrolist.shared.ui.statistics.StatisticsImageSection
 import com.metrolist.shared.ui.theme.rememberReducedMotion
 import com.metrolist.shared.ui.utils.settled
 import kotlinx.coroutines.delay
@@ -117,7 +115,7 @@ internal fun wrappedMotionEnabled(): Boolean {
     return scale > 0f && !rememberReducedMotion()
 }
 
-/** Poster colors. Fixed roles keep the same tones in light and dark themes, so every chapter stays loud. */
+/** Poster colors. Midnight keeps Wrapped black and white so the artwork and photocards carry the color. */
 @Immutable
 internal data class WrappedPalette(
     val background: Color,
@@ -129,84 +127,25 @@ internal data class WrappedPalette(
     val onPill: Color,
     val vinyl: Color,
     val glow: Color,
+    val pattern: Color,
 )
 
-@Composable
-internal fun wrappedPalette(chapter: WrappedChapter): WrappedPalette {
-    val c = MaterialTheme.colorScheme
-    val pureBlack = c.surface == Color.Black && c.surfaceContainer == Color.Black
-    val darkTheme = c.surface.luminance() < 0.5f
-    val light: Color
-    val deep: Color
-    val container: Color
-    val onContainer: Color
-    val accent: Color
-    // Posters alternate light and dark and rotate through the three accent hues in chapter order.
-    val inverted = chapter.ordinal % 2 == 1
-    when (chapter.ordinal % 3) {
-        0 -> {
-            light = c.primaryFixed
-            deep = c.onPrimaryFixed
-            container = c.primaryContainer
-            onContainer = c.onPrimaryContainer
-            accent = c.tertiaryFixedDim
-        }
-
-        1 -> {
-            light = c.tertiaryFixed
-            deep = c.onTertiaryFixed
-            container = c.tertiaryContainer
-            onContainer = c.onTertiaryContainer
-            accent = c.primaryFixedDim
-        }
-
-        else -> {
-            light = c.secondaryFixed
-            deep = c.onSecondaryFixed
-            container = c.secondaryContainer
-            onContainer = c.onSecondaryContainer
-            accent = if (inverted) c.tertiaryFixedDim else c.primaryFixedDim
-        }
-    }
-    return when {
-        pureBlack || inverted -> {
-            val background = if (pureBlack) Color.Black else deep
-            WrappedPalette(background, light, accent, accent, deep, light, deep, accent, accent)
-        }
-
-        // In dark theme the light posters move to the theme's dark containers instead of glowing pastel grounds.
-        // High-contrast dark schemes have light containers, so those keep the light poster.
-        darkTheme && container.luminance() < 0.5f -> {
-            WrappedPalette(container, onContainer, accent, accent, deep, onContainer, container, deep, accent)
-        }
-
-        else -> {
-            WrappedPalette(light, deep, deep, deep, accent, deep, light, deep, accent)
-        }
-    }
-}
-
-/** Poster colors for the shared summary image: a lit background, a dark hero card and one color per ranking. */
-@Composable
-internal fun wrappedShareColors(): StatisticsImageColors {
-    val c = MaterialTheme.colorScheme
-    return StatisticsImageColors(
-        background = c.primaryFixed,
-        glow = c.tertiaryFixedDim,
-        content = c.onPrimaryFixed,
-        muted = c.onPrimaryFixed,
-        accent = c.onPrimaryFixed,
-        heroContainer = c.onPrimaryFixed,
-        heroContent = c.primaryFixed,
-        sections =
-            listOf(
-                StatisticsImageSection(c.tertiaryFixedDim, c.onTertiaryFixed, c.onTertiaryFixed, c.onTertiaryFixed),
-                StatisticsImageSection(c.onSecondaryFixed, c.secondaryFixed, c.tertiaryFixedDim, c.secondaryFixed),
-                StatisticsImageSection(c.primaryFixedDim, c.onPrimaryFixed, c.onPrimaryFixed, c.onPrimaryFixed),
-            ),
-        artworkPlaceholder = c.secondaryFixedDim,
+private val MidnightWrappedPalette =
+    WrappedPalette(
+        background = Color.Black,
+        ink = Color(0xFFF5F5F7),
+        fill = Color(0xFFF5F5F7),
+        sticker = Color(0xFFF5F5F7),
+        onSticker = Color.Black,
+        pill = Color(0xFF1F1F22),
+        onPill = Color(0xFFF5F5F7),
+        vinyl = Color(0xFF161618),
+        glow = Color.White,
+        pattern = Color(0xFF1C1C1F),
     )
-}
+
+@Suppress("UNUSED_PARAMETER")
+internal fun wrappedPalette(chapter: WrappedChapter): WrappedPalette = MidnightWrappedPalette
 
 /** The poster ground: the chapter color, lit by soft pools of the accent color that drift like light on water. */
 @Composable
@@ -241,7 +180,7 @@ internal fun WrappedBackdrop(
                 )
             val radius = span * (0.42f + 0.08f * pool)
             val color = if (pool == 1) (if (light) Color.White else glow) else glow
-            val alpha = if (light) (if (pool == 1) 0.55f else 0.5f) else (if (pool == 1) 0.18f else 0.3f)
+            val alpha = if (light) (if (pool == 1) 0.55f else 0.5f) else (if (pool == 1) 0.05f else 0.08f)
             drawCircle(Brush.radialGradient(listOf(color.copy(alpha = alpha), color.copy(alpha = 0f)), center, radius), radius, center)
         }
     }
@@ -310,7 +249,7 @@ private fun DrawScope.drawWrappedPattern(
     val center = Offset(size.width / 2f, size.height / 2f)
     val reach = hypot(size.width / 2f + edge, size.height / 2f + max(edge, bottomEdge))
     val side = min(size.width, size.height)
-    val ink = palette.ink
+    val ink = palette.pattern
     when (pattern) {
         WrappedPattern.RAYS -> {
             val count = 16
