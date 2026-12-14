@@ -1,0 +1,20 @@
+name = "midnight-server"
+# Local testing without the AI binding, which needs a Cloudflare login even in dev.
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+
+[[durable_objects.bindings]]
+name = "GROUP"
+class_name = "Group"
+
+# SQLite-backed Durable Objects are the kind the Workers Free plan allows.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Group"]
+
+[vars]
+# A small instruct model that stays on the free plan; change it if Cloudflare retires it.
+AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+AI_DAILY_LIMIT = "10"
+GEMINI_MODEL = "gemini-2.5-flash"
