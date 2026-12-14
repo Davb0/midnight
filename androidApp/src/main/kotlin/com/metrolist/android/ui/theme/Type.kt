@@ -11,12 +11,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import com.metrolist.android.utils.AppFontManager
 import com.metrolist.android.utils.QuickFontManager
 import com.metrolist.shared.settings.FontOption
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.theme.MetrolistTypography
+import com.metrolist.shared.ui.theme.withMidnightEmphasis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -30,16 +32,19 @@ fun getAppTypography(): Typography {
         value = withContext(Dispatchers.IO) { resolveFontFamily(context, appFont, customFontFile, activeFontId) }
     }
     val typography = MetrolistTypography()
+    // Midnight headings keep Space Grotesk unless the user picked their own font.
+    val usesDefaultFont = activeFontId.isEmpty() && appFont == FontOption.SYSTEM && customFontFile.isBlank()
+    val heading = { style: TextStyle -> if (usesDefaultFont) style else style.copy(fontFamily = font) }
 
     return Typography(
         fontFamily = font,
-        displayLarge = typography.displayLarge.copy(fontFamily = font),
-        displayMedium = typography.displayMedium.copy(fontFamily = font),
-        displaySmall = typography.displaySmall.copy(fontFamily = font),
-        headlineLarge = typography.headlineLarge.copy(fontFamily = font),
-        headlineMedium = typography.headlineMedium.copy(fontFamily = font),
-        headlineSmall = typography.headlineSmall.copy(fontFamily = font),
-        titleLarge = typography.titleLarge.copy(fontFamily = font),
+        displayLarge = heading(typography.displayLarge),
+        displayMedium = heading(typography.displayMedium),
+        displaySmall = heading(typography.displaySmall),
+        headlineLarge = heading(typography.headlineLarge),
+        headlineMedium = heading(typography.headlineMedium),
+        headlineSmall = heading(typography.headlineSmall),
+        titleLarge = heading(typography.titleLarge),
         titleMedium = typography.titleMedium.copy(fontFamily = font),
         titleSmall = typography.titleSmall.copy(fontFamily = font),
         bodyLarge = typography.bodyLarge.copy(fontFamily = font),
@@ -48,7 +53,7 @@ fun getAppTypography(): Typography {
         labelLarge = typography.labelLarge.copy(fontFamily = font),
         labelMedium = typography.labelMedium.copy(fontFamily = font),
         labelSmall = typography.labelSmall.copy(fontFamily = font),
-    )
+    ).withMidnightEmphasis()
 }
 
 private fun resolveFontFamily(

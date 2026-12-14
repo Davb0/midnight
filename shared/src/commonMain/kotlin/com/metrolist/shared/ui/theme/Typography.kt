@@ -5,6 +5,7 @@
 
 package com.metrolist.shared.ui.theme
 
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
@@ -13,9 +14,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.sp
+import com.metrolist.shared.generated.resources.Res
+import com.metrolist.shared.generated.resources.space_grotesk_bold
+import com.metrolist.shared.generated.resources.space_grotesk_semibold
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.resolveAppLanguageTag
 import com.metrolist.shared.state.GlobalYouTube
+import org.jetbrains.compose.resources.Font
 
 @Composable
 fun currentAppLocaleList(): LocaleList = resolveAppLocaleList(Settings.shared.appLanguage, systemLocaleList())
@@ -40,15 +45,33 @@ internal fun resolveAppLocaleList(
 @Composable
 expect fun localeAwareSystemFontFamily(languageTag: String): FontFamily
 
+/** Languages whose scripts Space Grotesk does not cover; their headings keep the system font. */
+private val NonLatinLanguages =
+    setOf("ar", "be", "bg", "bn", "ckb", "el", "fa", "he", "hi", "iw", "ja", "ko", "ml", "ne", "pa", "ru", "si", "sr", "ta", "te", "th", "uk", "ur", "zh")
+
+/** Midnight headings use Space Grotesk, matching the design mockups. */
+@Composable
+private fun midnightDisplayFont(
+    languageTag: String,
+    fallback: FontFamily,
+): FontFamily {
+    if (languageTag.substringBefore('-').lowercase() in NonLatinLanguages) return fallback
+    return FontFamily(
+        Font(Res.font.space_grotesk_semibold, FontWeight.SemiBold),
+        Font(Res.font.space_grotesk_bold, FontWeight.Bold),
+    )
+}
+
 @Composable
 fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typography {
     val font = localeAwareSystemFontFamily(localeList[0].toLanguageTag())
+    val display = midnightDisplayFont(localeList[0].toLanguageTag(), font)
 
     return Typography(
         fontFamily = font,
         displayLarge =
             TextStyle(
-                fontFamily = font,
+                fontFamily = display,
                 fontWeight = FontWeight.Bold,
                 localeList = localeList,
                 fontSize = 57.sp,
@@ -57,7 +80,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
             ),
         displayMedium =
             TextStyle(
-                fontFamily = font,
+                fontFamily = display,
                 fontWeight = FontWeight.Bold,
                 fontSize = 45.sp,
                 localeList = localeList,
@@ -66,7 +89,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
             ),
         displaySmall =
             TextStyle(
-                fontFamily = font,
+                fontFamily = display,
                 fontWeight = FontWeight.Bold,
                 fontSize = 36.sp,
                 localeList = localeList,
@@ -75,7 +98,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
             ),
         headlineLarge =
             TextStyle(
-                fontFamily = font,
+                fontFamily = display,
                 fontWeight = FontWeight.Bold,
                 fontSize = 32.sp,
                 localeList = localeList,
@@ -84,7 +107,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
             ),
         headlineMedium =
             TextStyle(
-                fontFamily = font,
+                fontFamily = display,
                 fontWeight = FontWeight.Bold,
                 fontSize = 28.sp,
                 localeList = localeList,
@@ -93,7 +116,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
             ),
         headlineSmall =
             TextStyle(
-                fontFamily = font,
+                fontFamily = display,
                 fontWeight = FontWeight.Bold,
                 fontSize = 24.sp,
                 localeList = localeList,
@@ -102,7 +125,7 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
             ),
         titleLarge =
             TextStyle(
-                fontFamily = font,
+                fontFamily = display,
                 fontWeight = FontWeight.SemiBold,
                 localeList = localeList,
                 fontSize = 22.sp,
@@ -181,5 +204,45 @@ fun MetrolistTypography(localeList: LocaleList = currentAppLocaleList()): Typogr
                 lineHeight = 16.sp,
                 letterSpacing = 0.5.sp,
             ),
-    )
+    ).withMidnightEmphasis()
 }
+
+
+/**
+ * Emphasized styles (used by top bar titles and section headers) derived from the base styles,
+ * so they share the Midnight heading font instead of falling back to Material's defaults.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+fun Typography.withMidnightEmphasis(): Typography =
+    Typography(
+        displayLarge = displayLarge,
+        displayMedium = displayMedium,
+        displaySmall = displaySmall,
+        headlineLarge = headlineLarge,
+        headlineMedium = headlineMedium,
+        headlineSmall = headlineSmall,
+        titleLarge = titleLarge,
+        titleMedium = titleMedium,
+        titleSmall = titleSmall,
+        bodyLarge = bodyLarge,
+        bodyMedium = bodyMedium,
+        bodySmall = bodySmall,
+        labelLarge = labelLarge,
+        labelMedium = labelMedium,
+        labelSmall = labelSmall,
+        displayLargeEmphasized = displayLarge.copy(fontWeight = FontWeight.Bold),
+        displayMediumEmphasized = displayMedium.copy(fontWeight = FontWeight.Bold),
+        displaySmallEmphasized = displaySmall.copy(fontWeight = FontWeight.Bold),
+        headlineLargeEmphasized = headlineLarge.copy(fontWeight = FontWeight.Bold),
+        headlineMediumEmphasized = headlineMedium.copy(fontWeight = FontWeight.Bold),
+        headlineSmallEmphasized = headlineSmall.copy(fontWeight = FontWeight.Bold),
+        titleLargeEmphasized = titleLarge.copy(fontWeight = FontWeight.Bold),
+        titleMediumEmphasized = titleMedium.copy(fontWeight = FontWeight.SemiBold),
+        titleSmallEmphasized = titleSmall.copy(fontWeight = FontWeight.SemiBold),
+        bodyLargeEmphasized = bodyLarge.copy(fontWeight = FontWeight.Medium),
+        bodyMediumEmphasized = bodyMedium.copy(fontWeight = FontWeight.Medium),
+        bodySmallEmphasized = bodySmall.copy(fontWeight = FontWeight.Medium),
+        labelLargeEmphasized = labelLarge.copy(fontWeight = FontWeight.Medium),
+        labelMediumEmphasized = labelMedium.copy(fontWeight = FontWeight.Medium),
+        labelSmallEmphasized = labelSmall.copy(fontWeight = FontWeight.Medium),
+    )

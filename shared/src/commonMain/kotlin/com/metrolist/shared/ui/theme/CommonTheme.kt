@@ -20,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import coil3.BitmapImage
 import coil3.SingletonImageLoader
@@ -224,21 +223,29 @@ private fun generatedColorScheme(
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
     )
 
-/** Share of the dark scheme's tinted containers kept over black, so cards and bars read as faint glass. */
-private const val MidnightContainerTint = 0.6f
+/** Midnight glass greys: containers read as frosted panes over pure black instead of tinted tonal fills. */
+private val MidnightGlass = Color(0xFF1C1C1E)
+private val MidnightGlassRaised = Color(0xFF2C2C2E)
+private val MidnightInk = Color(0xFFF5F5F7)
 
 fun ColorScheme.pureBlack() =
     copy(
         surface = Color.Black,
         background = Color.Black,
         surfaceDim = Color.Black,
-        surfaceBright = lerp(Color.Black, surfaceBright, MidnightContainerTint),
-        surfaceContainerLowest = lerp(Color.Black, surfaceContainerLowest, MidnightContainerTint),
-        surfaceContainerLow = lerp(Color.Black, surfaceContainerLow, MidnightContainerTint),
-        surfaceContainer = lerp(Color.Black, surfaceContainer, MidnightContainerTint),
-        surfaceContainerHigh = lerp(Color.Black, surfaceContainerHigh, MidnightContainerTint),
-        surfaceContainerHighest = lerp(Color.Black, surfaceContainerHighest, MidnightContainerTint),
-        surfaceVariant = lerp(Color.Black, surfaceVariant, MidnightContainerTint),
+        surfaceBright = MidnightGlassRaised,
+        surfaceContainerLowest = Color(0xFF0A0A0B),
+        surfaceContainerLow = Color(0xFF111113),
+        surfaceContainer = Color(0xFF161618),
+        surfaceContainerHigh = MidnightGlass,
+        surfaceContainerHighest = Color(0xFF242427),
+        surfaceVariant = MidnightGlass,
+        primaryContainer = MidnightGlassRaised,
+        onPrimaryContainer = MidnightInk,
+        secondaryContainer = MidnightGlassRaised,
+        onSecondaryContainer = MidnightInk,
+        tertiaryContainer = MidnightGlassRaised,
+        onTertiaryContainer = MidnightInk,
     )
 
 expect class ThemeColorExtractor() {

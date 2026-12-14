@@ -8,6 +8,7 @@
 package com.metrolist.android.ui.component
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -47,6 +48,15 @@ fun Modifier.floatingBarCircle(): Modifier =
         .shadow(FloatingBarElementShadow, CircleShape)
         .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
 
+/** Midnight glass circle for top bar actions: a faint white pane with a hairline edge over black. */
+@Composable
+fun Modifier.glassCircle(): Modifier =
+    this
+        .padding(horizontal = 2.dp)
+        .size(44.dp)
+        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f), CircleShape)
+        .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), CircleShape)
+
 /**
  * Icon button used by the top bar. Renders as a plain [IconButton] in the classic top bar,
  * and as a separate floating circle in the floating top bar.
@@ -76,7 +86,7 @@ fun TopBarIconButton(
     } else {
         IconButton(
             onClick = onClick,
-            modifier = modifier,
+            modifier = modifier.glassCircle(),
             shapes = IconButtonDefaults.shapes(),
             content = content,
         )

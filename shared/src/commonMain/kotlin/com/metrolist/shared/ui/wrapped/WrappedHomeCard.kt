@@ -131,7 +131,7 @@ private fun WrappedHomeCardContent(
                 Text(
                     stringResource(Res.string.wrapped_home_title, year),
                     style = wrappedTitleStyle(),
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(stringResource(Res.string.wrapped_home_body), style = MaterialTheme.typography.bodyMedium)

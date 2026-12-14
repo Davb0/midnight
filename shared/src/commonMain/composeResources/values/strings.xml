@@ -233,6 +233,14 @@
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->
     <string name="home">Home</string>
+    <!-- Translators: Greeting shown under the Home title from 5:00 to 11:59. -->
+    <string name="home_greeting_morning">Good morning</string>
+    <!-- Translators: Greeting shown under the Home title from 12:00 to 17:59. -->
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <!-- Translators: Greeting shown under the Home title from 18:00 to 22:59. -->
+    <string name="home_greeting_evening">Good evening</string>
+    <!-- Translators: Greeting shown under the Home title from 23:00 to 4:59; Midnight is the app's name, so a late-night tone fits. -->
+    <string name="home_greeting_night">Up late</string>
     <!-- Translators: Label for offline mode in the app-wide dialogs. -->
     <string name="offline_mode">Offline mode</string>
     <!-- Translators: Label for songs in the multiple app screens. -->

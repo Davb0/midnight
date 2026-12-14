@@ -189,6 +189,7 @@ import com.metrolist.android.ui.component.MenuState
 import com.metrolist.android.ui.component.TabTopBarHeight
 import com.metrolist.android.ui.component.TopBarIconButton
 import com.metrolist.android.ui.component.floatingBarCircle
+import com.metrolist.android.ui.component.glassCircle
 import com.metrolist.android.ui.components.AccountMenu
 import com.metrolist.android.ui.components.DesktopCaptionBar
 import com.metrolist.android.ui.components.DesktopMiniPlayerHeight
@@ -276,6 +277,10 @@ import com.metrolist.shared.generated.resources.error
 import com.metrolist.shared.generated.resources.filter_library
 import com.metrolist.shared.generated.resources.friends
 import com.metrolist.shared.generated.resources.home
+import com.metrolist.shared.generated.resources.home_greeting_afternoon
+import com.metrolist.shared.generated.resources.home_greeting_evening
+import com.metrolist.shared.generated.resources.home_greeting_morning
+import com.metrolist.shared.generated.resources.home_greeting_night
 import com.metrolist.shared.generated.resources.lastfm_session_expired_description
 import com.metrolist.shared.generated.resources.lastfm_session_expired_title
 import com.metrolist.shared.generated.resources.listen_together
@@ -406,6 +411,7 @@ import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
+import java.time.LocalTime
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import coil3.compose.AsyncImage as CoilAsyncImage
@@ -1577,6 +1583,21 @@ fun MetrolistApp(
                                                             maxLines = 1,
                                                             overflow = TextOverflow.Ellipsis,
                                                         )
+                                                    } else if (displayedTopBarRoute == Screen.Home && !useDesktopUi) {
+                                                        val hour = remember(displayedTopBarRoute) { LocalTime.now().hour }
+                                                        Text(
+                                                            stringResource(
+                                                                when (hour) {
+                                                                    in 5..11 -> Res.string.home_greeting_morning
+                                                                    in 12..17 -> Res.string.home_greeting_afternoon
+                                                                    in 18..22 -> Res.string.home_greeting_evening
+                                                                    else -> Res.string.home_greeting_night
+                                                                },
+                                                            ),
+                                                            maxLines = 1,
+                                                            overflow = TextOverflow.Ellipsis,
+                                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        )
                                                     }
                                                 }
                                                 // The desktop rail already lists these destinations, so the app bar must not repeat them.
@@ -1662,7 +1683,9 @@ fun MetrolistApp(
                                                             )
                                                         }
                                                     }
-                                                    if (Settings.shared.listenTogetherEnabled && Screen.ListenTogether !in railScreens) {
+                                                    if (Settings.shared.listenTogetherEnabled && Screen.ListenTogether !in railScreens &&
+                                                        (useDesktopUi || displayedTopBarRoute != Screen.Home)
+                                                    ) {
                                                         TopBarIconButton(
                                                             floating = useFloatingTopBar,
                                                             onClick = { navigator.navigate(Screen.ListenTogether) },
@@ -1681,7 +1704,7 @@ fun MetrolistApp(
                                                         }
                                                     }
                                                     if (!hasDesktopCaption) {
-                                                        appAccountButton(if (useFloatingTopBar) Modifier.floatingBarCircle() else Modifier)
+                                                        appAccountButton(if (useFloatingTopBar) Modifier.floatingBarCircle() else Modifier.glassCircle())
                                                     }
                                                 }
                                                 if (useFloatingTopBar) {

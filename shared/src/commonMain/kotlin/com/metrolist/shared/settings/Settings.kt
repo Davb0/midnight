@@ -172,6 +172,7 @@ import com.metrolist.shared.constants.LyricsShowOriginalLyricsKey
 import com.metrolist.shared.constants.LyricsYoutubeCaptionsEnabledKey
 import com.metrolist.shared.constants.MatugenThemeKey
 import com.metrolist.shared.constants.MetroEasterEggUnlockedKey
+import com.metrolist.shared.constants.MidnightStyleV1Key
 import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
 import com.metrolist.shared.constants.MonochromePlayerControlsKey
 import com.metrolist.shared.constants.MultilineSongTitlesKey
@@ -318,6 +319,12 @@ class Settings(
         if (!settings.hasKey(ResumeOnOpenModeKey) && settings.getBoolean(PromptContinuePlaybackKey, false)) {
             settings.putInt(ResumeOnOpenModeKey, ResumeOnOpenMode.ASK.ordinal)
         }
+        // Midnight is black and white: move installs that still follow wallpaper or artwork colors to the neutral palette once.
+        if (!settings.getBoolean(MidnightStyleV1Key, false)) {
+            settings.putInt("themePaletteStyle", ThemePaletteStyle.MONOCHROME.ordinal)
+            settings.putInt("themeMode", ThemeMode.PURE_BLACK.ordinal)
+            settings.putBoolean(MidnightStyleV1Key, true)
+        }
         settings.removeExisting(
             PromptContinuePlaybackKey,
             "keepScreenOn",
@@ -411,7 +418,7 @@ class Settings(
     var themeMode by preference(ThemeMode.PURE_BLACK)
     var autoPureBlack by preference(AutoPureBlackKey, false)
     var selectedThemeColor by preference(0L)
-    var themePaletteStyle by preference(ThemePaletteStyle.DYNAMIC)
+    var themePaletteStyle by preference(ThemePaletteStyle.MONOCHROME)
     var matugenTheme by preference(MatugenThemeKey, false)
 
     var appFont by preference(FontOption.SYSTEM)
