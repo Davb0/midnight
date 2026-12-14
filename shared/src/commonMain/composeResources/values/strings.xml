@@ -24,6 +24,97 @@
     <string name="car_mode">Car mode</string>
     <!-- Translators: Hint at the bottom of Car mode explaining the skip gesture. -->
     <string name="car_mode_swipe_hint">Swipe anywhere left or right to skip</string>
+    <!-- Translators: Title of the screen for sharing music with a small group of friends. -->
+    <string name="friends">Friends</string>
+    <!-- Translators: Explanation shown before joining a friends group. -->
+    <string name="friends_intro">Share what you're playing with a small group of friends, rate songs together and compare taste. Everything is stored on the server you enter below.</string>
+    <!-- Translators: Label of the text field for the friends server web address. -->
+    <string name="friends_server_address">Server address</string>
+    <!-- Translators: Help text under the friends server address field. -->
+    <string name="friends_server_hint">The workers.dev address of your Midnight server</string>
+    <!-- Translators: Label of the text field for the name friends will see. -->
+    <string name="friends_your_name">Your name</string>
+    <!-- Translators: Button that creates a new friends group. -->
+    <string name="friends_start_group">Start a new group</string>
+    <!-- Translators: Label of the text field for a friends group invite code. -->
+    <string name="friends_invite_code">Invite code</string>
+    <!-- Translators: Button that joins a friends group with an invite code. -->
+    <string name="friends_join_group">Join with invite</string>
+    <!-- Translators: Error shown when the friends server cannot be reached. -->
+    <string name="friends_error_network">Couldn't reach the server</string>
+    <!-- Translators: Error shown when an invite code is wrong. -->
+    <string name="friends_error_invite">That invite code doesn't work</string>
+    <!-- Translators: Error shown when a friends group has no room left. -->
+    <string name="friends_error_full">This group is full</string>
+    <!-- Translators: Generic friends error. %1$s is a short technical error code. -->
+    <string name="friends_error">Something went wrong (%1$s)</string>
+    <!-- Translators: Text above the invite code in the friends screen. -->
+    <string name="friends_invite_body">Send this invite code to friends so they can join</string>
+    <!-- Translators: Button that copies the invite code. -->
+    <string name="friends_copy_invite">Copy</string>
+    <!-- Translators: Button label after the invite code was copied. -->
+    <string name="friends_invite_copied">Copied</string>
+    <!-- Translators: Switch that shares the song being played with friends. -->
+    <string name="friends_share_listening">Show friends what I'm playing</string>
+    <!-- Translators: Section title listing what each friend is playing. -->
+    <string name="friends_listening_now">Listening now</string>
+    <!-- Translators: Shown under a friend who is not playing anything. -->
+    <string name="friends_not_playing">Not listening right now</string>
+    <!-- Translators: A member name marked as the current user. %1$s is the name. -->
+    <string name="friends_you">%1$s (you)</string>
+    <!-- Translators: Section title for short song ratings and reviews posted by friends. -->
+    <string name="friends_takes">Takes</string>
+    <!-- Translators: Shown when nobody has rated a song yet. -->
+    <string name="friends_no_takes">No takes yet. Rate a song from the player menu.</string>
+    <!-- Translators: Button to agree with a friend's take on a song. -->
+    <string name="friends_agree">Agree</string>
+    <!-- Translators: Button to disagree with a friend's take on a song. -->
+    <string name="friends_disagree">Disagree</string>
+    <!-- Translators: Section title comparing music taste with each friend. -->
+    <string name="friends_taste_match">Taste match</string>
+    <!-- Translators: Section title for each friend's shelf of favorite albums. -->
+    <string name="friends_crates">Crates</string>
+    <!-- Translators: Explains what a crate is and when it is shared. -->
+    <string name="friends_crate_hint">Your crate shows the albums you play most and the badges you've earned. It's only shared when you tap the button.</string>
+    <!-- Translators: Button that shares the user's crate with friends. -->
+    <string name="friends_share_crate">Share my crate</string>
+    <!-- Translators: Badge for playing one artist a lot in the last 30 days. -->
+    <string name="friends_badge_superfan">Superfan</string>
+    <!-- Translators: Badge for listening a lot between midnight and 5 AM. -->
+    <string name="friends_badge_night_owl">Night owl</string>
+    <!-- Translators: Badge for listening to many different artists. -->
+    <string name="friends_badge_explorer">Explorer</string>
+    <!-- Translators: Badge for listening every day for a week. -->
+    <string name="friends_badge_on_a_streak">On a streak</string>
+    <!-- Translators: Button and dialog title for leaving the friends group. -->
+    <string name="friends_leave">Leave group</string>
+    <!-- Translators: Confirmation text for leaving the friends group. -->
+    <string name="friends_leave_body">Your takes, votes and crate will be deleted from the group.</string>
+    <!-- Translators: Player menu action and button that shares a short rating of the current song with friends. -->
+    <string name="friends_post_take">Post a take</string>
+    <!-- Translators: Label above the star rating in the take dialog. -->
+    <string name="friends_rating">Your rating</string>
+    <!-- Translators: Placeholder of the optional text in the take dialog. -->
+    <string name="friends_take_hint">Say something (optional)</string>
+    <!-- Translators: Shown after a take was shared with friends. -->
+    <string name="friends_take_posted">Posted to your friends</string>
+    <!-- Translators: Tag for a song the user keeps replaying. -->
+    <string name="friends_tag_on_repeat">On repeat</string>
+    <!-- Translators: Tag for a song the user thinks deserves more attention. -->
+    <string name="friends_tag_underrated">Underrated</string>
+    <!-- Translators: Tag for a song the user thinks gets too much attention. -->
+    <string name="friends_tag_overrated">Overrated</string>
+    <!-- Translators: Tag for an energetic song. -->
+    <string name="friends_tag_hype">Hype</string>
+    <!-- Translators: Tag for a calm, relaxed song. -->
+    <string name="friends_tag_chill">Chill</string>
+    <!-- Translators: Tag for a sad song. -->
+    <string name="friends_tag_sad">Sad</string>
+    <!-- Translators: How many artists two friends' crates share. %1$d is the number. -->
+    <plurals name="friends_artists_in_common">
+        <item quantity="one">%1$d artist in common</item>
+        <item quantity="other">%1$d artists in common</item>
+    </plurals>
     <string name="account_menu_license" translatable="false">GPL-3.0 MetrolistGroup</string>
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->

@@ -79,3 +79,18 @@ suspend fun MusicDatabase.alwaysSkippedSongs(): List<SongItem> {
     val songs = dao().getSongsByIds(skipped.map { it.songId }).associateBy { it.id }
     return skipped.mapNotNull { songs[it.songId]?.toSongItem() }
 }
+
+/** An artist and how often their songs were played in a period. */
+data class ArtistPlays(
+    val name: String,
+    val plays: Int,
+)
+
+/** An album ranked by total listening time, as used for a friends crate. */
+data class TopAlbumRow(
+    val albumId: String,
+    val title: String?,
+    val thumbnail: String?,
+    val artist: String?,
+    val playTime: Long,
+)

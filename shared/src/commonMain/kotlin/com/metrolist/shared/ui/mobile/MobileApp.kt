@@ -123,6 +123,8 @@ import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.isHistoryPlaylistId
 import com.metrolist.shared.deviceconnect.DeviceConnectManager
 import com.metrolist.shared.deviceconnect.DeviceConnectPairingHost
+import com.metrolist.shared.friends.FriendsHost
+import com.metrolist.shared.friends.FriendsScreen
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.account
 import com.metrolist.shared.generated.resources.action_login
@@ -148,6 +150,7 @@ import com.metrolist.shared.generated.resources.error_occurred
 import com.metrolist.shared.generated.resources.error_unknown
 import com.metrolist.shared.generated.resources.export_logs
 import com.metrolist.shared.generated.resources.filter_library
+import com.metrolist.shared.generated.resources.friends
 import com.metrolist.shared.generated.resources.home
 import com.metrolist.shared.generated.resources.home_load_failed
 import com.metrolist.shared.generated.resources.lastfm_session_expired_description
@@ -980,6 +983,13 @@ fun MobileApp(
                                             )
                                         }
                                     }
+                                    IconButton(onClick = { open(MobileRoute.Friends) }, shapes = IconButtonDefaults.shapes()) {
+                                        Icon(
+                                            MetrolistIcons.Filled.Groups,
+                                            contentDescription = stringResource(Res.string.friends),
+                                            modifier = Modifier.size(24.dp),
+                                        )
+                                    }
                                     if (Settings.shared.listenTogetherEnabled) {
                                         IconButton(onClick = { open(MobileRoute.ListenTogether()) }, shapes = IconButtonDefaults.shapes()) {
                                             Icon(
@@ -1410,6 +1420,17 @@ fun MobileApp(
                                     bottomContentPadding = playerContentPadding,
                                     showBackButton = true,
                                     onHomeCardRetired = { scope.launch { snackbarHostState.showSnackbar(it) } },
+                                )
+                            }
+
+                            MobileRoute.Friends -> {
+                                FriendsScreen(
+                                    database = database,
+                                    playbackController = playbackController,
+                                    onBack = ::back,
+                                    onOpenAlbum = { open(MobileRoute.Album(it, "")) },
+                                    bottomContentPadding = playerContentPadding,
+                                    modifier = Modifier.fillMaxSize(),
                                 )
                             }
 
@@ -2195,6 +2216,7 @@ fun MobileApp(
                         LocalPlayerPlatform provides playerPlatform,
                     ) {
                         CarModeHost()
+                        FriendsHost(playerSession)
                         BottomSheet(
                             state = sheetState,
                             modifier =

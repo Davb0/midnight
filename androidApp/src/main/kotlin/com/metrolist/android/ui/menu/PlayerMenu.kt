@@ -65,6 +65,7 @@ import com.metrolist.android.playback.launchSystemEqualizer
 import com.metrolist.android.ui.component.rememberMetroEqProfilePicker
 import com.metrolist.android.ui.download.rememberDownloadPermissionGate
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.friends.FriendsTake
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_download
 import com.metrolist.shared.generated.resources.back
@@ -74,6 +75,7 @@ import com.metrolist.shared.generated.resources.could_not_queue_download
 import com.metrolist.shared.generated.resources.disliked_song
 import com.metrolist.shared.generated.resources.download_not_found
 import com.metrolist.shared.generated.resources.equalizer
+import com.metrolist.shared.generated.resources.friends_post_take
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.music_video_quality_auto
 import com.metrolist.shared.generated.resources.music_video_quality_resolution
@@ -606,6 +608,16 @@ fun PlayerMenu(
                                                     onClick = {
                                                         onDismiss()
                                                         CarMode.open()
+                                                    },
+                                                )
+                                            },
+                                            playerSession?.currentSong?.value?.takeIf { FriendsTake.isAvailable }?.let { song ->
+                                                PlayerMenuAction(
+                                                    icon = MetrolistIcons.Outlined.Star,
+                                                    title = stringResource(Res.string.friends_post_take),
+                                                    onClick = {
+                                                        onDismiss()
+                                                        FriendsTake.open(song)
                                                     },
                                                 )
                                             },

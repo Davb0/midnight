@@ -109,6 +109,13 @@ import com.metrolist.shared.constants.ExpressiveMiniPlayerShapeMotionKey
 import com.metrolist.shared.constants.FloatingNavBarKey
 import com.metrolist.shared.constants.FloatingTopBarKey
 import com.metrolist.shared.constants.ForceBottomNavBarKey
+import com.metrolist.shared.constants.FriendsGroupIdKey
+import com.metrolist.shared.constants.FriendsInviteKey
+import com.metrolist.shared.constants.FriendsMemberIdKey
+import com.metrolist.shared.constants.FriendsNameKey
+import com.metrolist.shared.constants.FriendsServerUrlKey
+import com.metrolist.shared.constants.FriendsShareListeningKey
+import com.metrolist.shared.constants.FriendsTokenKey
 import com.metrolist.shared.constants.GitHubNTransformConfigUrlKey
 import com.metrolist.shared.constants.GitHubNTransformEnabledKey
 import com.metrolist.shared.constants.GlobalLyricsOffsetMsKey
@@ -445,6 +452,13 @@ class Settings(
         get() = (castEnabled || deviceConnectEnabled) && showPlayerCastButton
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.LIQUID)
     var smartShuffle by preference(SmartShuffleKey, true)
+    var friendsServerUrl by preference(FriendsServerUrlKey, "")
+    var friendsGroupId by preference(FriendsGroupIdKey, "")
+    var friendsMemberId by preference(FriendsMemberIdKey, "")
+    var friendsToken by preference(FriendsTokenKey, "")
+    var friendsInvite by preference(FriendsInviteKey, "")
+    var friendsName by preference(FriendsNameKey, "")
+    var friendsShareListening by preference(FriendsShareListeningKey, true)
     var sliderStyle by preference(SliderStyle.DEFAULT)
     var sliderTrackThicknessDp by preference(SliderTrackThicknessDpKey, 5f)
     var playbackSpeed by preference(PlaybackSpeedKey, 1f)

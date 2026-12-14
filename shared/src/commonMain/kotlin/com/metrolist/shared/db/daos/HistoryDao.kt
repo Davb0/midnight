@@ -8,6 +8,7 @@ import androidx.room3.Query
 import androidx.room3.RawQuery
 import androidx.room3.RoomRawQuery
 import androidx.room3.Transaction
+import com.metrolist.shared.db.ArtistPlays
 import com.metrolist.shared.db.HistoryArtistCredit
 import com.metrolist.shared.db.HistoryBucket
 import com.metrolist.shared.db.HistoryCatalogNames
@@ -21,6 +22,7 @@ import com.metrolist.shared.db.HistoryTotals
 import com.metrolist.shared.db.SKIP_MIN_SONG_SECONDS
 import com.metrolist.shared.db.SKIP_THRESHOLD_MS
 import com.metrolist.shared.db.SongListeningSignal
+import com.metrolist.shared.db.TopAlbumRow
 import com.metrolist.shared.db.entities.Event
 import com.metrolist.shared.db.entities.EventWithSong
 import com.metrolist.shared.db.entities.HistoryProvenance
@@ -74,6 +76,34 @@ interface HistoryDao {
             "FROM event e JOIN song s ON s.id = e.songId GROUP BY e.songId HAVING plays >= :minPlays",
     )
     suspend fun allSongListeningSignals(minPlays: Int): List<SongListeningSignal>
+
+    @Query("SELECT timestamp FROM event WHERE timestamp >= :sinceMs")
+    suspend fun playTimestampsSince(sinceMs: Long): List<Long>
+
+    @Query(
+        "SELECT a.name AS name, COUNT(*) AS plays FROM event e " +
+            "JOIN song_artist_map m ON m.songId = e.songId AND m.position = 0 JOIN artist a ON a.id = m.artistId " +
+            "WHERE e.timestamp >= :sinceMs GROUP BY a.id ORDER BY plays DESC LIMIT :limit",
+    )
+    suspend fun topArtistPlaysSince(
+        sinceMs: Long,
+        limit: Int,
+    ): List<ArtistPlays>
+
+    @Query(
+        "SELECT COUNT(DISTINCT m.artistId) FROM event e JOIN song_artist_map m ON m.songId = e.songId WHERE e.timestamp >= :sinceMs",
+    )
+    suspend fun distinctArtistsSince(sinceMs: Long): Int
+
+    @Query(
+        "SELECT s.albumId AS albumId, COALESCE(al.title, MAX(s.albumName)) AS title, " +
+            "COALESCE(al.thumbnailUrl, MAX(s.thumbnailUrl)) AS thumbnail, " +
+            "(SELECT ar.name FROM song s2 JOIN song_artist_map m ON m.songId = s2.id JOIN artist ar ON ar.id = m.artistId " +
+            "WHERE s2.albumId = s.albumId ORDER BY m.position LIMIT 1) AS artist, " +
+            "SUM(s.totalPlayTime) AS playTime FROM song s LEFT JOIN album al ON al.id = s.albumId " +
+            "WHERE s.albumId IS NOT NULL AND s.totalPlayTime > 0 GROUP BY s.albumId ORDER BY playTime DESC LIMIT :limit",
+    )
+    suspend fun topAlbumsByPlayTime(limit: Int): List<TopAlbumRow>
 
     @RawQuery
     suspend fun historyPlays(query: RoomRawQuery): List<HistoryPlay>

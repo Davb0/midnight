@@ -35,6 +35,8 @@ internal sealed interface MobileRoute {
 
     data object Wrapped : MobileRoute
 
+    data object Friends : MobileRoute
+
     data object Integrations : MobileRoute
 
     data class ListenTogether(
@@ -353,6 +355,7 @@ internal val MobileRoute.motionScreen: Screen
             MobileRoute.History -> Screen.History
             MobileRoute.Statistics -> Screen.Statistics
             MobileRoute.Wrapped -> Screen.Wrapped
+            MobileRoute.Friends -> Screen.Friends
             MobileRoute.Integrations -> Screen.Integrations
             is MobileRoute.ListenTogether -> Screen.ListenTogether
             is MobileRoute.Login -> if (isSwitchingChannel) Screen.SwitchChannel else Screen.Login

@@ -259,6 +259,8 @@ import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.KIND_DOWNLOAD
 import com.metrolist.shared.db.isHistoryPlaylistId
 import com.metrolist.shared.deviceconnect.DeviceConnectPairingHost
+import com.metrolist.shared.friends.FriendsHost
+import com.metrolist.shared.friends.FriendsScreen
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_login
 import com.metrolist.shared.generated.resources.action_not_now
@@ -271,6 +273,7 @@ import com.metrolist.shared.generated.resources.devtools_title
 import com.metrolist.shared.generated.resources.downloads
 import com.metrolist.shared.generated.resources.error
 import com.metrolist.shared.generated.resources.filter_library
+import com.metrolist.shared.generated.resources.friends
 import com.metrolist.shared.generated.resources.home
 import com.metrolist.shared.generated.resources.lastfm_session_expired_description
 import com.metrolist.shared.generated.resources.lastfm_session_expired_title
@@ -1003,6 +1006,7 @@ fun MetrolistApp(
             LocalPlaylistAdder provides addToPlaylist,
         ) {
             CarModeHost()
+            FriendsHost(playerConnection)
             val appAccountButton: @Composable (Modifier) -> Unit = { buttonModifier ->
                 val accountName = authManager.accountName
                 val accountThumbnail = authManager.accountThumbnail
@@ -1599,6 +1603,18 @@ fun MetrolistApp(
                                                             Icon(
                                                                 MetrolistIcons.Outlined.MusicHistory,
                                                                 contentDescription = stringResource(Res.string.menu_history),
+                                                                modifier = Modifier.size(24.dp),
+                                                            )
+                                                        }
+                                                    }
+                                                    if (displayedTopBarRoute == Screen.Home && !useDesktopUi) {
+                                                        TopBarIconButton(
+                                                            floating = useFloatingTopBar,
+                                                            onClick = { navigator.navigate(Screen.Friends) },
+                                                        ) {
+                                                            Icon(
+                                                                MetrolistIcons.Filled.Groups,
+                                                                contentDescription = stringResource(Res.string.friends),
                                                                 modifier = Modifier.size(24.dp),
                                                             )
                                                         }
@@ -2975,6 +2991,16 @@ fun getEntryProvider(
 
         entry<Screen.Wrapped>(metadata = navTabMetadata) {
             AndroidWrappedScreen(onBack = { navigator.goBack() })
+        }
+
+        entry<Screen.Friends>(metadata = navTabMetadata) {
+            FriendsScreen(
+                database = koinInject<MusicDatabase>(),
+                playbackController = LocalPlaybackController.current,
+                onBack = { navigator.goBack() },
+                onOpenAlbum = { albumId -> navigator.navigate(Screen.Album(albumId)) },
+                bottomContentPadding = LocalMiniPlayerBottomInset.current,
+            )
         }
 
         entry<Screen.StatisticsDetail>(metadata = navTabMetadata) { detail ->

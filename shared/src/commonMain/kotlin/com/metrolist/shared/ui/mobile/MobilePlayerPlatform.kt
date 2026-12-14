@@ -26,9 +26,11 @@ import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.entities.KIND_DOWNLOAD
 import com.metrolist.shared.deviceconnect.DcSyncState
 import com.metrolist.shared.deviceconnect.DeviceConnectManager
+import com.metrolist.shared.friends.FriendsTake
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.car_mode
 import com.metrolist.shared.generated.resources.cast_keep_app_open
+import com.metrolist.shared.generated.resources.friends_post_take
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.playback_pitch
 import com.metrolist.shared.generated.resources.playback_speed
@@ -329,6 +331,16 @@ internal class MobilePlayerPlatform(
                                         onClick = {
                                             onDismiss()
                                             CarMode.open()
+                                        },
+                                    )
+                                },
+                                playerSession?.currentSong?.value?.takeIf { FriendsTake.isAvailable }?.let { song ->
+                                    PlayerMenuAction(
+                                        icon = MetrolistIcons.Outlined.Star,
+                                        title = stringResource(Res.string.friends_post_take),
+                                        onClick = {
+                                            onDismiss()
+                                            FriendsTake.open(song)
                                         },
                                     )
                                 },
