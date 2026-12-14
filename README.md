@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="fastlane/metadata/android/en-US/images/icon.png" width="128" alt="Midnight logo" />
+
 <h1>Midnight</h1>
 
 <h3>A pure-black YouTube Music player for me and my friends</h3>
