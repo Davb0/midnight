@@ -10,10 +10,10 @@ YouTube account data ever reach it.
 From the Cloudflare dashboard, with no tools on your computer:
 
 1. Workers & Pages → Create → Import a repository → `Davb0/midnight`.
-2. Project name: `midnight-server` (it must match `name` in `wrangler.toml`).
+2. Project name: `midnight` (it must match `name` in `wrangler.toml`).
 3. Advanced settings → Path (root directory): `server`.
 4. Leave the build command empty and the deploy command as `npx wrangler deploy`. Preview builds are not needed.
-5. Deploy. The address looks like `https://midnight-server.<your-subdomain>.workers.dev`;
+5. Deploy. The address looks like `https://midnight.<your-subdomain>.workers.dev`;
    that address goes into Midnight. Every push that changes `server/` redeploys it.
 
 Or from a terminal in this folder: `npm install`, `npx wrangler login`, `npm run deploy`.
