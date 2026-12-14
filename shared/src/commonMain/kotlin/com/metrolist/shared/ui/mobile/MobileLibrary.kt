@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.constants.ThumbnailCornerRadius
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.alwaysSkippedSongs
 import com.metrolist.shared.db.collectionPlayCounts
 import com.metrolist.shared.db.entities.CachedAudioEntity
 import com.metrolist.shared.db.entities.KIND_CACHE
@@ -258,7 +259,7 @@ internal fun MobileLibrary(
     val gridFilter = selectedFilter?.let { LibraryFilterType.valueOf(it.name) } ?: LibraryFilterType.ALL
     val isGridView = Settings.shared.libraryGridView(gridFilter)
     var manualOrder by remember { mutableStateOf(Settings.shared.libraryManualOrder) }
-    val autoPlaylists = libraryAutoPlaylists()
+    val autoPlaylists = libraryAutoPlaylists(includeSkipped = true)
 
     val hiddenItemKeys = remember(hiddenVersion, Settings.shared.hiddenLibraryPlaylistsJson) { HiddenLibraryItems.keys() }
     var userRefreshing by remember { mutableStateOf(false) }
@@ -623,6 +624,10 @@ internal fun MobileSongCollectionScreen(
                                 }
                             }
 
+                            "skipped" -> {
+                                database.alwaysSkippedSongs()
+                            }
+
                             "SE" -> {
                                 val remoteEpisodes =
                                     runCatching {
@@ -784,6 +789,7 @@ internal fun MobileSongCollectionScreen(
                     "uploaded" -> MetrolistIcons.Outlined.Backup
                     "podcasts" -> MetrolistIcons.Filled.Podcasts
                     "SE" -> MetrolistIcons.AutoMirrored.Outlined.QueueMusic
+                    "skipped" -> MetrolistIcons.Rounded.SkipNext
                     else -> MetrolistIcons.AutoMirrored.Rounded.QueueMusic
                 }
 

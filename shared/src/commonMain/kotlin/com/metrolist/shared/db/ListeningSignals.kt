@@ -4,6 +4,8 @@
 
 package com.metrolist.shared.db
 
+import com.metrolist.shared.db.entities.toSongItem
+import com.metrolist.shared.model.SongItem
 import kotlin.math.pow
 import kotlin.random.Random
 
@@ -69,3 +71,11 @@ fun frequentlySkipped(
     signals
         .filter { it.plays >= minPlays && it.skips.toDouble() / it.plays >= minSkipRate }
         .sortedWith(compareByDescending<SongListeningSignal> { it.skips.toDouble() / it.plays }.thenByDescending { it.plays })
+
+/** Library songs that are skipped most of the time, worst first. */
+suspend fun MusicDatabase.alwaysSkippedSongs(): List<SongItem> {
+    val skipped = frequentlySkipped(dao().allSongListeningSignals(minPlays = 3))
+    if (skipped.isEmpty()) return emptyList()
+    val songs = dao().getSongsByIds(skipped.map { it.songId }).associateBy { it.id }
+    return skipped.mapNotNull { songs[it.songId]?.toSongItem() }
+}

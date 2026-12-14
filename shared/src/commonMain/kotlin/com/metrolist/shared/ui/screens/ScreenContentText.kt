@@ -5,6 +5,7 @@ import androidx.compose.runtime.remember
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.album
 import com.metrolist.shared.generated.resources.albums
+import com.metrolist.shared.generated.resources.always_skipped
 import com.metrolist.shared.generated.resources.artist
 import com.metrolist.shared.generated.resources.artist_play_all
 import com.metrolist.shared.generated.resources.artists
@@ -37,6 +38,7 @@ import com.metrolist.shared.generated.resources.grid_view
 import com.metrolist.shared.generated.resources.history_sort_listening_time
 import com.metrolist.shared.generated.resources.home_unavailable
 import com.metrolist.shared.generated.resources.keep_listening
+import com.metrolist.shared.generated.resources.library_always_skipped_songs
 import com.metrolist.shared.generated.resources.library_cached_songs
 import com.metrolist.shared.generated.resources.library_empty
 import com.metrolist.shared.generated.resources.library_favorite_songs
@@ -192,7 +194,10 @@ fun libraryContentText() =
     )
 
 @Composable
-fun libraryAutoPlaylists(hasNewUploads: Boolean = false): List<LibraryAutoPlaylist> {
+fun libraryAutoPlaylists(
+    hasNewUploads: Boolean = false,
+    includeSkipped: Boolean = false,
+): List<LibraryAutoPlaylist> {
     val newLabel = stringResource(Res.string.new_label)
     val playlists =
         buildList {
@@ -223,6 +228,16 @@ fun libraryAutoPlaylists(hasNewUploads: Boolean = false): List<LibraryAutoPlayli
                         stringResource(Res.string.my_top_100),
                         stringResource(Res.string.library_top_songs),
                         MetrolistIcons.AutoMirrored.Outlined.TrendingUp,
+                    ),
+                )
+            }
+            if (includeSkipped) {
+                add(
+                    LibraryAutoPlaylist(
+                        "skipped",
+                        stringResource(Res.string.always_skipped),
+                        stringResource(Res.string.library_always_skipped_songs),
+                        MetrolistIcons.Rounded.SkipNext,
                     ),
                 )
             }

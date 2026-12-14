@@ -8,10 +8,12 @@
 package com.metrolist.shared.ui.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -134,6 +136,9 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+
+/** Full-width rows shrink less than cards so their edges do not jump. */
+private const val ListItemPressScale = 0.98f
 
 @Composable
 fun MetadataLink(
@@ -272,9 +277,11 @@ fun SongListItem(
     val artworkShape = animatedCurrentSongArtworkShape(isCurrent, gridCellShape())
     val artworkRotation by rememberCurrentSongArtworkRotation(isCurrent, isPlaying)
     val numberedArtwork = index != null && !showThumbnail && leadingContent == null
+    val pressSource = remember { MutableInteractionSource() }
     Row(
         modifier =
             modifier
+                .pressBounce(pressSource, ListItemPressScale)
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .alpha(if (enabled) 1f else 0.38f)
@@ -283,6 +290,8 @@ fun SongListItem(
                 .focusOutline(if (isCurrent) CircleShape else gridCellShape())
                 .currentSongSemantics(isCurrent, isPlaying)
                 .combinedClickable(
+                    interactionSource = pressSource,
+                    indication = LocalIndication.current,
                     onClick = {
                         if (enabled) {
                             onClick()
@@ -507,15 +516,19 @@ fun YTGridItem(
                 else -> RoundedCornerShape(uiEnhanced(ThumbnailCornerRadius, 12.dp))
             }
 
+    val pressSource = remember { MutableInteractionSource() }
     Column(
         modifier =
             modifier
+                .pressBounce(pressSource)
                 .alpha(if (itemEnabled) 1f else 0.38f)
                 .clip(gridCellShape())
                 .focusOutline(gridCellShape())
                 .artworkMenuActions(onMenuClick, menuActionLabel)
                 .then(if (pageArtwork != null) Modifier.navigationPageSource(pageArtwork.token) else Modifier)
                 .combinedClickable(
+                    interactionSource = pressSource,
+                    indication = LocalIndication.current,
                     enabled = itemEnabled || onMenuClick != null || item.isUnavailable,
                     onClick = {
                         if (itemEnabled && onClick != null) {
@@ -786,9 +799,11 @@ fun YTListItem(
     val contentColor = colors.content
     val subtitleColor = colors.subtitle
     val linkColor = colors.link
+    val pressSource = remember { MutableInteractionSource() }
     Row(
         modifier =
             modifier
+                .pressBounce(pressSource, ListItemPressScale)
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .alpha(if (itemEnabled) 1f else 0.38f)
@@ -798,6 +813,8 @@ fun YTListItem(
                 .currentSongSemantics(currentSong, isPlaying)
                 .then(if (pageArtwork != null) Modifier.navigationPageSource(pageArtwork.token) else Modifier)
                 .combinedClickable(
+                    interactionSource = pressSource,
+                    indication = LocalIndication.current,
                     enabled = itemEnabled || onLongClick != null || onShowMenu != null || item.isUnavailable,
                     onClick = {
                         if (itemEnabled) {

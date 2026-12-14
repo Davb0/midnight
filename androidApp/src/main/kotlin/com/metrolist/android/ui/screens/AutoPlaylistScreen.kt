@@ -99,6 +99,7 @@ import com.metrolist.android.viewmodels.AutoPlaylistPresentationInput
 import com.metrolist.android.viewmodels.prepareAutoPlaylistSongs
 import com.metrolist.android.viewmodels.withSongSorting
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.alwaysSkippedSongs
 import com.metrolist.shared.db.collectionPlayCounts
 import com.metrolist.shared.db.entities.CachedAudioEntity
 import com.metrolist.shared.db.entities.KIND_CACHE
@@ -115,6 +116,7 @@ import com.metrolist.shared.generated.resources.edit_playlist_cover
 import com.metrolist.shared.generated.resources.episodes_for_later
 import com.metrolist.shared.generated.resources.error_unknown
 import com.metrolist.shared.generated.resources.filter_downloaded
+import com.metrolist.shared.generated.resources.always_skipped
 import com.metrolist.shared.generated.resources.liked_songs
 import com.metrolist.shared.generated.resources.more
 import com.metrolist.shared.generated.resources.more_actions
@@ -245,6 +247,7 @@ fun AutoPlaylistScreen(
             "uploaded" to stringResource(Res.string.uploaded_playlist_name),
             "podcasts" to stringResource(Res.string.podcasts),
             "SE" to stringResource(Res.string.episodes_for_later),
+            "skipped" to stringResource(Res.string.always_skipped),
         )
     val songsTitle = stringResource(Res.string.songs)
 
@@ -670,6 +673,10 @@ fun AutoPlaylistScreen(
                             .first()
                             .map { it.toSongItem() }
                     }
+            }
+
+            "skipped" -> {
+                songs = withContext(Dispatchers.IO) { database.alwaysSkippedSongs() }
             }
 
             "SE" -> {

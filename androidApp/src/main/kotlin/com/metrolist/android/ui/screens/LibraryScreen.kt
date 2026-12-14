@@ -104,6 +104,7 @@ import com.metrolist.android.viewmodels.LibraryViewModel
 import com.metrolist.android.viewmodels.loadOrderedCachedSongs
 import com.metrolist.shared.api.playlistSongs
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.alwaysSkippedSongs
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.isHistoryPlaylistId
 import com.metrolist.shared.db.refreshUploadedSongs
@@ -304,7 +305,7 @@ fun LibraryScreen(
     val topPadding = tabContentTopPadding()
     val hasNewUploads by UploadNotificationState.hasNewUploads.collectAsStateWithLifecycle()
     val moreOptionsLabel = stringResource(Res.string.more_options)
-    val autoPlaylists = libraryAutoPlaylists(hasNewUploads)
+    val autoPlaylists = libraryAutoPlaylists(hasNewUploads, includeSkipped = true)
 
     fun share(
         url: String,
@@ -393,6 +394,10 @@ fun LibraryScreen(
                         .mostPlayedSongs(0L, limit = 100)
                         .first()
                         .map { it.toSongItem() }
+                }
+
+                "skipped" -> {
+                    database.alwaysSkippedSongs()
                 }
 
                 "uploaded" -> {

@@ -292,6 +292,7 @@ import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
 private const val ARTWORK_TRACK_CHANGE_TIMEOUT_MS = 5_000L
+private const val PAUSED_ARTWORK_SCALE = 0.86f
 private const val ARTWORK_RESTART_POSITION_DELTA_MS = 1_000L
 private const val ARTWORK_FLING_VELOCITY_THRESHOLD_PX_PER_SECOND = 500f
 
@@ -927,6 +928,12 @@ fun PlayerScreen(
     val isPlaying =
         uiState.isPlaying ||
             (wantsPlayback && !castState.isConnected && (isPlaybackLoading || playbackResource == null))
+    // The artwork settles back a little while paused and springs forward when playback resumes.
+    val artworkPlaybackScale by animateFloatAsState(
+        targetValue = if (isPlaying) 1f else PAUSED_ARTWORK_SCALE,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow),
+        label = "artworkPlaybackScale",
+    )
     var showDeviceConnectSheet by remember { mutableStateOf(false) }
     val openCastDialog = platform.rememberCastDialogLauncher { showDeviceConnectSheet = true }
     val isVideoModeActive by playerConnection?.isVideoModeActive?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
@@ -2513,7 +2520,10 @@ fun PlayerScreen(
                                                                             boundsTransform = albumArtBoundsTransform,
                                                                             clipInOverlayDuringTransition = OverlayClip(albumArtShape),
                                                                         ).aspectRatio(1f)
-                                                                        .clip(albumArtShape),
+                                                                        .graphicsLayer {
+                                                                            scaleX = artworkPlaybackScale
+                                                                            scaleY = artworkPlaybackScale
+                                                                        }.clip(albumArtShape),
                                                             ) {
                                                                 CrossfadeArtwork(
                                                                     animate = LocalPlayerContentActive.current,

@@ -899,7 +899,7 @@ fun PlayerLikeShareButtons(
                         Icon(
                             if (isLiked) MetrolistIcons.Default.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                             contentDescription = null,
-                            modifier = Modifier.size(iconSize),
+                            modifier = Modifier.size(iconSize).likePop(isLiked),
                         )
                     }
                 },

@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import coil3.BitmapImage
 import coil3.SingletonImageLoader
@@ -223,18 +224,21 @@ private fun generatedColorScheme(
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
     )
 
+/** Share of the dark scheme's tinted containers kept over black, so cards and bars read as faint glass. */
+private const val MidnightContainerTint = 0.6f
+
 fun ColorScheme.pureBlack() =
     copy(
         surface = Color.Black,
         background = Color.Black,
         surfaceDim = Color.Black,
-        surfaceBright = Color.Black,
-        surfaceContainerLowest = Color.Black,
-        surfaceContainerLow = Color.Black,
-        surfaceContainer = Color.Black,
-        surfaceContainerHigh = Color.Black,
-        surfaceContainerHighest = Color.Black,
-        surfaceVariant = Color.Black,
+        surfaceBright = lerp(Color.Black, surfaceBright, MidnightContainerTint),
+        surfaceContainerLowest = lerp(Color.Black, surfaceContainerLowest, MidnightContainerTint),
+        surfaceContainerLow = lerp(Color.Black, surfaceContainerLow, MidnightContainerTint),
+        surfaceContainer = lerp(Color.Black, surfaceContainer, MidnightContainerTint),
+        surfaceContainerHigh = lerp(Color.Black, surfaceContainerHigh, MidnightContainerTint),
+        surfaceContainerHighest = lerp(Color.Black, surfaceContainerHighest, MidnightContainerTint),
+        surfaceVariant = lerp(Color.Black, surfaceVariant, MidnightContainerTint),
     )
 
 expect class ThemeColorExtractor() {
