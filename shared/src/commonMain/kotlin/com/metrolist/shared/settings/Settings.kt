@@ -452,7 +452,7 @@ class Settings(
         get() = (castEnabled || deviceConnectEnabled) && showPlayerCastButton
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.LIQUID)
     var smartShuffle by preference(SmartShuffleKey, true)
-    var friendsServerUrl by preference(FriendsServerUrlKey, "")
+    var friendsServerUrl by preference(FriendsServerUrlKey, DEFAULT_FRIENDS_SERVER_URL)
     var friendsGroupId by preference(FriendsGroupIdKey, "")
     var friendsMemberId by preference(FriendsMemberIdKey, "")
     var friendsToken by preference(FriendsTokenKey, "")
@@ -1562,6 +1562,7 @@ class Settings(
         private val backupExcludedKeys = nonPortableKeys - backupCredentialKeys
         private const val PORTABLE_SETTINGS_VERSION = 1
         const val DEFAULT_LISTEN_TOGETHER_SERVER_URL = "wss://metroserverx.meowery.eu/ws"
+        const val DEFAULT_FRIENDS_SERVER_URL = "https://midnight.david-berindei.workers.dev"
         const val DEFAULT_FARADAY_PLAYER_CONFIG_URL =
             "https://raw.githubusercontent.com/MetrolistGroup/faraday/master/registry/player_configs.json"
 
