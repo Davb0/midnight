@@ -15,6 +15,6 @@ new_sqlite_classes = ["Group"]
 
 [vars]
 # A small instruct model that stays on the free plan; change it if Cloudflare retires it.
-AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 AI_DAILY_LIMIT = "10"
 GEMINI_MODEL = "gemini-2.5-flash"

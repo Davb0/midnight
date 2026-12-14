@@ -57,8 +57,13 @@ async function workersAi(env: Env, request: string): Promise<string | null> {
         { role: "user", content: request },
       ],
       max_tokens: 1500,
-    } as never)) as { response?: unknown };
-    return typeof result?.response === "string" ? result.response : null;
+    } as never)) as { response?: unknown; choices?: { message?: { content?: unknown } }[] };
+    // Newer models return the JSON already parsed, or an OpenAI-style choices list.
+    const answer = result?.response ?? result?.choices?.[0]?.message?.content;
+    if (typeof answer === "string") return answer;
+    if (answer && typeof answer === "object") return JSON.stringify(answer);
+    console.warn("workers ai returned no text", JSON.stringify(result).slice(0, 300));
+    return null;
   } catch (e) {
     console.warn("workers ai failed", String(e));
     return null;
@@ -94,8 +99,10 @@ async function gemini(env: Env, request: string): Promise<string | null> {
 /** Asks Workers AI first and Gemini (when a key is set) if that fails or returns nothing usable. */
 export async function suggestPlaylist(env: Env, prompt: string, topArtists: string[]): Promise<PlaylistSuggestion> {
   const request = instructions(prompt, topArtists);
-  const fromWorkers = parseSuggestion((await workersAi(env, request)) ?? "");
+  const workersAnswer = (await workersAi(env, request)) ?? "";
+  const fromWorkers = parseSuggestion(workersAnswer);
   if (fromWorkers.tracks.length > 0) return { ...fromWorkers, source: "workers-ai" };
+  console.warn("workers ai answer had no tracks", workersAnswer.length, workersAnswer.slice(0, 200), workersAnswer.slice(-200));
   const fromGemini = parseSuggestion((await gemini(env, request)) ?? "");
   if (fromGemini.tracks.length > 0) return { ...fromGemini, source: "gemini" };
   return { name: null, tracks: [], source: null };

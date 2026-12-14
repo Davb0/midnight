@@ -75,7 +75,12 @@ check("feed says who I am", feed.data.me === b.data.memberId);
 check("invite readable by members", (await call("GET", `/v1/g/${g}/invite`, undefined, bogdan)).data.invite === a.data.invite);
 
 const ai = await call("POST", `/v1/g/${g}/ai/playlist`, { prompt: "rainy night drive" }, ana);
-check("AI without models answers 502 instead of crashing", ai.status === 502 && ai.data.error === "ai_unavailable", JSON.stringify(ai));
+if (process.env.LIVE_AI) {
+  check("AI suggests a playlist", ai.status === 200 && ai.data.tracks?.length > 0, JSON.stringify(ai));
+  console.log("   ", ai.data.name, "-", ai.data.tracks?.slice(0, 5).map((t) => `${t.title} / ${t.artist}`).join("; "));
+} else {
+  check("AI without models answers 502 instead of crashing", ai.status === 502 && ai.data.error === "ai_unavailable", JSON.stringify(ai));
+}
 check("AI needs a prompt", (await call("POST", `/v1/g/${g}/ai/playlist`, {}, ana)).status === 400);
 
 await new Promise((r) => setTimeout(r, 300));
