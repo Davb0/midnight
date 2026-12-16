@@ -151,6 +151,7 @@ import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.ChipShelf
 import com.metrolist.shared.ui.components.FabMenuPopup
 import com.metrolist.shared.ui.components.LibraryItemContainer
+import com.metrolist.shared.ui.components.ListeningStatsCard
 import com.metrolist.shared.ui.components.PlaylistDeleteConfirmation
 import com.metrolist.shared.ui.components.PopupVisibility
 import com.metrolist.shared.ui.components.RefreshIndicator
@@ -194,6 +195,7 @@ fun LibraryScreen(
     onNavigateToPodcast: (String) -> Unit = {},
     onNavigateToAutoPlaylist: ((String) -> Unit)? = null,
     onNavigateToPlaylistImport: () -> Unit = {},
+    onNavigateToStatistics: () -> Unit = {},
     floatingActionsBottomInset: State<Dp>,
     scrollToTopEvents: Flow<Long> = emptyFlow(),
     viewModel: LibraryViewModel = koinViewModel(),
@@ -537,6 +539,7 @@ fun LibraryScreen(
                     downloadedItems = uiState.downloadedSongs,
                     downloadedAlbums = uiState.downloadedAlbums,
                     downloadedAlbumSongIds = uiState.downloadedAlbumSongIds,
+                    topCard = { ListeningStatsCard(onClick = onNavigateToStatistics) },
                     autoPlaylists = autoPlaylists,
                     hiddenItemKeys = hiddenItemKeys,
                     isLoading = uiState.isLoading,

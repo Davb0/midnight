@@ -233,6 +233,10 @@
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->
     <string name="home">Home</string>
+    <!-- Translators: Title of the card at the top of the library that opens listening statistics. -->
+    <string name="library_stats_card_title">Listening stats</string>
+    <!-- Translators: Subtitle of the listening statistics card at the top of the library. -->
+    <string name="library_stats_card_subtitle">Minutes, top songs, artists and full history</string>
     <!-- Translators: Greeting shown under the Home title from 5:00 to 11:59. -->
     <string name="home_greeting_morning">Good morning</string>
     <!-- Translators: Greeting shown under the Home title from 12:00 to 17:59. -->

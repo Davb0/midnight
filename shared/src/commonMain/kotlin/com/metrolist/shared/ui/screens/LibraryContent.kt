@@ -282,6 +282,7 @@ fun LibraryContent(
     downloadedItems: List<SongItem> = emptyList(),
     downloadedAlbums: List<AlbumItem> = emptyList(),
     downloadedAlbumSongIds: Map<String, List<String>> = emptyMap(),
+    topCard: (@Composable () -> Unit)? = null,
 ) {
     val currentSongIdState = rememberUpdatedState(currentSongId)
     val isPlayingState = rememberUpdatedState(isPlaying)
@@ -550,6 +551,11 @@ fun LibraryContent(
                         horizontalArrangement = Arrangement.spacedBy(layout.horizontalGap),
                         verticalArrangement = Arrangement.spacedBy(layout.verticalGap),
                     ) {
+                        if (topCard != null && effectiveFilter == null && !isSearchOpen) {
+                            item(key = "library_top_card", contentType = "top_card", span = { GridItemSpan(maxLineSpan) }) {
+                                Box(Modifier.padding(bottom = 4.dp)) { topCard() }
+                            }
+                        }
                         item(key = "library_header", contentType = "header", span = { GridItemSpan(maxLineSpan) }) {
                             LibraryHeader(
                                 text = text,

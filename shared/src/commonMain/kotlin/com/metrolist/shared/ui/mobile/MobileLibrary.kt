@@ -119,6 +119,7 @@ import com.metrolist.shared.ui.components.CollectionFilterBar
 import com.metrolist.shared.ui.components.DownloadPlaylistFilterBar
 import com.metrolist.shared.ui.components.DropdownMenuPopup
 import com.metrolist.shared.ui.components.LibraryItemContainer
+import com.metrolist.shared.ui.components.ListeningStatsCard
 import com.metrolist.shared.ui.components.LoadingScreen
 import com.metrolist.shared.ui.components.ModalBottomSheet
 import com.metrolist.shared.ui.components.PlaylistOrderControls
@@ -187,6 +188,7 @@ internal fun MobileLibrary(
     onItemLongClick: ((YTItem) -> Unit)? = null,
     onCreatePlaylist: (() -> Unit)? = null,
     onPlayAlbum: ((AlbumItem) -> Unit)? = null,
+    onOpenStatistics: (() -> Unit)? = null,
     bottomContentPadding: Dp = 0.dp,
 ) {
     val playbackState by remember(playbackController) {
@@ -297,6 +299,7 @@ internal fun MobileLibrary(
                 downloadedItems = uiState.downloadedSongs,
                 downloadedAlbums = uiState.downloadedAlbums,
                 downloadedAlbumSongIds = uiState.downloadedAlbumSongIds,
+                topCard = onOpenStatistics?.let { open -> { ListeningStatsCard(onClick = open) } },
                 searchQuery = searchQuery,
                 isSearchOpen = isSearchOpen,
                 onSearchQueryChange = { searchQuery = it },
