@@ -173,6 +173,7 @@ import com.metrolist.shared.constants.LyricsYoutubeCaptionsEnabledKey
 import com.metrolist.shared.constants.MatugenThemeKey
 import com.metrolist.shared.constants.MetroEasterEggUnlockedKey
 import com.metrolist.shared.constants.MidnightStyleV1Key
+import com.metrolist.shared.constants.MidnightStyleV2Key
 import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
 import com.metrolist.shared.constants.MonochromePlayerControlsKey
 import com.metrolist.shared.constants.MultilineSongTitlesKey
@@ -324,6 +325,11 @@ class Settings(
             settings.putInt("themePaletteStyle", ThemePaletteStyle.MONOCHROME.ordinal)
             settings.putInt("themeMode", ThemeMode.PURE_BLACK.ordinal)
             settings.putBoolean(MidnightStyleV1Key, true)
+        }
+        // The classic player (round play button between previous and next) is the one the Midnight design is built on.
+        if (!settings.getBoolean(MidnightStyleV2Key, false)) {
+            settings.putInt("playerType", PlayerType.CLASSIC.ordinal)
+            settings.putBoolean(MidnightStyleV2Key, true)
         }
         settings.removeExisting(
             PromptContinuePlaybackKey,
@@ -501,7 +507,7 @@ class Settings(
     var equalizerActiveProfileId by preference(EqualizerActiveProfileIdKey, "")
     var equalizerEnabled by preference(EqualizerEnabledKey, false)
     var audioBoostDb by preference(AudioBoostDbKey, 0f)
-    var playerType by preference(PlayerType.MODERN)
+    var playerType by preference(PlayerType.CLASSIC)
     var miniPlayerType by preference(MiniPlayerType.EXPRESSIVE)
     var useRoundedRectPlayButton by preference(false)
     var playerActionsAtBottom by preference(PlayerActionsAtBottomKey, false)
