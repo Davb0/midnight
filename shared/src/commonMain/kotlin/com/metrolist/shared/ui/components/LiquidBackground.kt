@@ -31,7 +31,9 @@ import coil3.compose.LocalPlatformContext
 import coil3.compose.rememberAsyncImagePainter
 import coil3.request.ImageRequest
 import coil3.size.Precision
+import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.player.LocalPlayerTrackArtwork
+import com.metrolist.shared.ui.theme.rememberArtworkSeedColor
 import kotlinx.coroutines.flow.collectLatest
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -172,6 +174,8 @@ fun LiquidBackground(
         }
     }
     val readRotation = remember { { rotationTimeMs.longValue } }
+    val flowBlobs = Settings.shared.liquidFlowBlobs
+    val flowSeed = if (flowBlobs) rememberArtworkSeedColor(artworkUrl) else null
 
     Box(
         modifier =
@@ -190,7 +194,14 @@ fun LiquidBackground(
             }
         val currentPrev = if (hasActive) previousArt else null
 
-        if (currentActive != null) {
+        if (flowBlobs && !artworkUrl.isNullOrBlank()) {
+            FlowBlobsCanvas(
+                seed = flowSeed ?: MaterialTheme.colorScheme.primary,
+                light = isLightTheme,
+                timeMs = readRotation,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else if (currentActive != null) {
             PlatformLiquidBackgroundCanvas(
                 modifier = Modifier.fillMaxSize(),
                 activeArt = currentActive,

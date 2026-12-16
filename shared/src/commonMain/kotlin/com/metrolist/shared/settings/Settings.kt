@@ -115,6 +115,7 @@ import com.metrolist.shared.constants.FriendsMemberIdKey
 import com.metrolist.shared.constants.FriendsNameKey
 import com.metrolist.shared.constants.FriendsServerUrlKey
 import com.metrolist.shared.constants.FriendsShareListeningKey
+import com.metrolist.shared.constants.LiquidFlowBlobsKey
 import com.metrolist.shared.constants.OfflineAutopilotKey
 import com.metrolist.shared.constants.OfflineAutopilotLastRunKey
 import com.metrolist.shared.constants.QuizBestScoreKey
@@ -174,6 +175,7 @@ import com.metrolist.shared.constants.MatugenThemeKey
 import com.metrolist.shared.constants.MetroEasterEggUnlockedKey
 import com.metrolist.shared.constants.MidnightStyleV1Key
 import com.metrolist.shared.constants.MidnightStyleV2Key
+import com.metrolist.shared.constants.MidnightStyleV3Key
 import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
 import com.metrolist.shared.constants.MonochromePlayerControlsKey
 import com.metrolist.shared.constants.MultilineSongTitlesKey
@@ -331,6 +333,12 @@ class Settings(
             settings.putInt("playerType", PlayerType.CLASSIC.ordinal)
             settings.putBoolean(MidnightStyleV2Key, true)
         }
+        // The Midnight player header shows what is playing instead of the song/video switch; video stays one setting away.
+        if (!settings.getBoolean(MidnightStyleV3Key, false)) {
+            settings.putBoolean(ShowPlayerVideoButtonKey, false)
+            settings.putInt("playerBackgroundStyle", PlayerBackgroundStyle.LIQUID.ordinal)
+            settings.putBoolean(MidnightStyleV3Key, true)
+        }
         settings.removeExisting(
             PromptContinuePlaybackKey,
             "keepScreenOn",
@@ -462,11 +470,12 @@ class Settings(
     var castEnabled by preference(CastEnabledKey, true)
     var castVolumeStep by preference(CastVolumeStepKey, 5)
     var showPlayerCastButton by preference(ShowPlayerCastButtonKey, true)
-    var showPlayerVideoButton by preference(ShowPlayerVideoButtonKey, true)
+    var showPlayerVideoButton by preference(ShowPlayerVideoButtonKey, false)
 
     val isPlayerCastButtonVisible: Boolean
         get() = (castEnabled || deviceConnectEnabled) && showPlayerCastButton
     var playerBackgroundStyle by preference(PlayerBackgroundStyle.LIQUID)
+    var liquidFlowBlobs by preference(LiquidFlowBlobsKey, true)
     var smartShuffle by preference(SmartShuffleKey, true)
     var friendsServerUrl by preference(FriendsServerUrlKey, DEFAULT_FRIENDS_SERVER_URL)
     var friendsGroupId by preference(FriendsGroupIdKey, "")

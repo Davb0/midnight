@@ -11,6 +11,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -433,13 +434,16 @@ private fun VintageBottomBarItem(
     modifier: Modifier = Modifier,
 ) {
     if (showLabel) {
+        // Midnight: each action is a frosted pill, as in the player design.
         TextButton(
             onClick = onClick,
             colors =
                 ButtonDefaults.textButtonColors(
+                    containerColor = labelColor.copy(alpha = 0.08f),
                     contentColor = labelColor,
                     disabledContentColor = labelColor.copy(alpha = 0.38f),
                 ),
+            border = BorderStroke(1.dp, labelColor.copy(alpha = 0.1f)),
             contentPadding =
                 PaddingValues(
                     horizontal = if (spec.showLabels) spec.itemPadding else 6.dp,

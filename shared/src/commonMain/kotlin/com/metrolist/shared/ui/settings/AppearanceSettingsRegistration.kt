@@ -18,6 +18,8 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.metrolist.shared.generated.resources.*
+import com.metrolist.shared.generated.resources.liquid_flow_blobs
+import com.metrolist.shared.generated.resources.liquid_flow_blobs_desc
 import com.metrolist.shared.settings.AnimatedCoverResolution
 import com.metrolist.shared.settings.AppLayout
 import com.metrolist.shared.settings.DensityScale
@@ -745,6 +747,14 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     choices = playerBackgroundChoices,
                     selectedChoiceId = selectedBackground.name,
                 ) { settings.playerBackgroundStyle = PlayerBackgroundStyle.valueOf(it) }
+                if (selectedBackground == PlayerBackgroundStyle.LIQUID) {
+                    switch(
+                        id = "liquidFlowBlobs",
+                        title = stringResource(Res.string.liquid_flow_blobs),
+                        description = stringResource(Res.string.liquid_flow_blobs_desc),
+                        checked = settings.liquidFlowBlobs,
+                    ) { settings.liquidFlowBlobs = it }
+                }
             }
             group("progress", stringResource(Res.string.progress_bar)) {
                 choice(

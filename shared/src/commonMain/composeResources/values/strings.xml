@@ -233,6 +233,10 @@
     <!-- Translators: Apple mobile platform name displayed in application information. -->
     <!-- Translators: Navigation label for home in the multiple app screens. -->
     <string name="home">Home</string>
+    <!-- Translators: Switch under the Liquid player background that replaces the rotating artwork with drifting color shapes. -->
+    <string name="liquid_flow_blobs">Flowing colors</string>
+    <!-- Translators: Description of the Flowing colors switch for the Liquid player background. -->
+    <string name="liquid_flow_blobs_desc">Soft shapes in the artwork's colors drift behind the player while music plays</string>
     <!-- Translators: Title of the card at the top of the library that opens listening statistics. -->
     <string name="library_stats_card_title">Listening stats</string>
     <!-- Translators: Subtitle of the listening statistics card at the top of the library. -->
