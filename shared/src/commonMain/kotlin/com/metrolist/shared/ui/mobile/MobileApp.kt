@@ -1448,7 +1448,6 @@ fun MobileApp(
                                     database = database,
                                     playbackController = playbackController,
                                     onBack = ::back,
-                                    onOpenFriends = { open(MobileRoute.Friends) },
                                     onOpenPlaylist = { id, name -> open(MobileRoute.Playlist(id = id, title = name)) },
                                     bottomContentPadding = playerContentPadding,
                                     modifier = Modifier.fillMaxSize(),

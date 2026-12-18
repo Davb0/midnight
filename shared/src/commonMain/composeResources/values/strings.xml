@@ -141,7 +141,9 @@
     <!-- Translators: Title of the screen for sharing music with a small group of friends. -->
     <string name="friends">Friends</string>
     <!-- Translators: Explanation shown before joining a friends group. -->
-    <string name="friends_intro">Share what you're playing with a small group of friends, rate songs together and compare taste. Everything is stored on the server you enter below.</string>
+    <string name="friends_intro">Share what you're playing with a small group of friends, rate songs together and compare taste. Start a group, then send your friends the invite code.</string>
+    <!-- Translators: Small button that reveals the field for using a different friends server. -->
+    <string name="friends_custom_server">Use a different server</string>
     <!-- Translators: Label of the text field for the friends server web address. -->
     <string name="friends_server_address">Server address</string>
     <!-- Translators: Help text under the friends server address field. -->

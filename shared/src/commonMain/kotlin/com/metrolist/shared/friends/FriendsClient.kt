@@ -18,6 +18,7 @@ import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
+import kotlin.random.Random
 
 @Serializable
 data class SharedSong(
@@ -128,6 +129,13 @@ private data class VoteBody(
 private data class PromptBody(
     val prompt: String,
     val topArtists: List<String>,
+)
+
+@Serializable
+private data class PublicPromptBody(
+    val prompt: String,
+    val topArtists: List<String>,
+    val device: String,
 )
 
 /** A failed server call; [code] is the server's error code, or "network" when it was not reached. */
@@ -255,7 +263,19 @@ object FriendsClient {
     suspend fun suggestPlaylist(
         prompt: String,
         topArtists: List<String>,
-    ): SuggestedPlaylist = call { http.post(group("ai/playlist")) { authorized(); jsonBody(PromptBody(prompt, topArtists)) } }
+    ): SuggestedPlaylist =
+        if (isMember) {
+            call { http.post(group("ai/playlist")) { authorized(); jsonBody(PromptBody(prompt, topArtists)) } }
+        } else {
+            call { http.post("${base()}/v1/ai/playlist") { jsonBody(PublicPromptBody(prompt, topArtists, deviceId())) } }
+        }
+
+    /** A random id the server counts the public daily playlist allowance against; it identifies nothing else. */
+    private fun deviceId(): String =
+        Settings.shared.promptPlaylistDeviceId.ifBlank {
+            val alphabet = ('a'..'z') + ('A'..'Z') + ('0'..'9')
+            List(32) { alphabet[Random.nextInt(alphabet.size)] }.joinToString("").also { Settings.shared.promptPlaylistDeviceId = it }
+        }
 
     /** Leaves the group on the server, deleting everything this member posted, then forgets it here. */
     suspend fun leave() {

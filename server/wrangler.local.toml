@@ -8,13 +8,23 @@ compatibility_date = "2026-12-01"
 name = "GROUP"
 class_name = "Group"
 
+[[durable_objects.bindings]]
+name = "AI_QUOTA"
+class_name = "AiQuota"
+
 # SQLite-backed Durable Objects are the kind the Workers Free plan allows.
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Group"]
 
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["AiQuota"]
+
 [vars]
 # A small instruct model that stays on the free plan; change it if Cloudflare retires it.
 AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 AI_DAILY_LIMIT = "10"
+# All public prompt playlists together per day; ~150 neurons each keeps this inside the 10k free neurons.
+AI_TOTAL_DAILY_LIMIT = "60"
 GEMINI_MODEL = "gemini-2.5-flash"

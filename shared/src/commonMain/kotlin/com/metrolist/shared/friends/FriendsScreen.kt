@@ -93,6 +93,7 @@ import com.metrolist.shared.generated.resources.friends_leave_body
 import com.metrolist.shared.generated.resources.friends_listening_now
 import com.metrolist.shared.generated.resources.friends_no_takes
 import com.metrolist.shared.generated.resources.friends_not_playing
+import com.metrolist.shared.generated.resources.friends_custom_server
 import com.metrolist.shared.generated.resources.friends_server_address
 import com.metrolist.shared.generated.resources.friends_server_hint
 import com.metrolist.shared.generated.resources.friends_share_crate
@@ -226,7 +227,8 @@ private fun FriendsSetup(
     onJoined: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    var server by remember { mutableStateOf(Settings.shared.friendsServerUrl) }
+    var server by remember { mutableStateOf(Settings.shared.friendsServerUrl.ifBlank { Settings.DEFAULT_FRIENDS_SERVER_URL }) }
+    var showServer by remember { mutableStateOf(server.trimEnd('/') != Settings.DEFAULT_FRIENDS_SERVER_URL) }
     var name by remember { mutableStateOf(Settings.shared.friendsName) }
     var invite by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
@@ -258,16 +260,6 @@ private fun FriendsSetup(
         item { Text(stringResource(Res.string.friends_intro), style = MaterialTheme.typography.bodyLarge) }
         item {
             OutlinedTextField(
-                value = server,
-                onValueChange = { server = it },
-                label = { Text(stringResource(Res.string.friends_server_address)) },
-                supportingText = { Text(stringResource(Res.string.friends_server_hint)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        item {
-            OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(40) },
                 label = { Text(stringResource(Res.string.friends_your_name)) },
@@ -297,6 +289,20 @@ private fun FriendsSetup(
                 enabled = ready && invite.isNotBlank(),
                 modifier = Modifier.fillMaxWidth().height(52.dp),
             ) { Text(stringResource(Res.string.friends_join_group)) }
+        }
+        item {
+            if (showServer) {
+                OutlinedTextField(
+                    value = server,
+                    onValueChange = { server = it },
+                    label = { Text(stringResource(Res.string.friends_server_address)) },
+                    supportingText = { Text(stringResource(Res.string.friends_server_hint)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                TextButton(onClick = { showServer = true }) { Text(stringResource(Res.string.friends_custom_server)) }
+            }
         }
         item {
             if (busy) {

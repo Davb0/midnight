@@ -2,15 +2,18 @@
 // crates, song takes and the AI playlist allowance. No audio or YouTube data passes through here.
 
 import { Group } from "./group";
+import { AiQuota } from "./quota";
 import { json, error, readJson } from "./http";
 
-export { Group };
+export { Group, AiQuota };
 
 export interface Env {
   GROUP: DurableObjectNamespace;
+  AI_QUOTA: DurableObjectNamespace;
   AI: Ai;
   AI_MODEL: string;
   AI_DAILY_LIMIT: string;
+  AI_TOTAL_DAILY_LIMIT?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL: string;
 }
@@ -52,6 +55,12 @@ export default {
       if (body instanceof Response) return body;
       const groupId = randomId(12);
       return forward(groupStub(env, groupId), request, `/create/${groupId}`, body);
+    }
+
+    // POST /v1/ai/playlist {prompt, topArtists, device} -> a playlist for anyone with the app, capped per day.
+    if (parts.length === 3 && parts[1] === "ai" && parts[2] === "playlist" && request.method === "POST") {
+      const stub = env.AI_QUOTA.get(env.AI_QUOTA.idFromName("public"));
+      return stub.fetch(new Request(request.url, { method: "POST", headers: request.headers, body: request.body }));
     }
 
     // POST /v1/join {invite, name} -> joins the group the invite code names.

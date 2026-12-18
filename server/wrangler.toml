@@ -9,13 +9,23 @@ binding = "AI"
 name = "GROUP"
 class_name = "Group"
 
+[[durable_objects.bindings]]
+name = "AI_QUOTA"
+class_name = "AiQuota"
+
 # SQLite-backed Durable Objects are the kind the Workers Free plan allows.
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Group"]
 
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["AiQuota"]
+
 [vars]
 # About 150 of the 10k free daily neurons per playlist. Cloudflare retires models; list current ones with `npx wrangler ai models list`.
 AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 AI_DAILY_LIMIT = "10"
+# All public prompt playlists together per day; ~150 neurons each keeps this inside the 10k free neurons.
+AI_TOTAL_DAILY_LIMIT = "60"
 GEMINI_MODEL = "gemini-2.5-flash"

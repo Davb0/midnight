@@ -3044,7 +3044,6 @@ fun getEntryProvider(
                 database = koinInject<MusicDatabase>(),
                 playbackController = LocalPlaybackController.current,
                 onBack = { navigator.goBack() },
-                onOpenFriends = { navigator.navigate(Screen.Friends) },
                 onOpenPlaylist = { id, _ -> navigator.navigate(Screen.Playlist(id)) },
                 bottomContentPadding = LocalMiniPlayerBottomInset.current,
             )

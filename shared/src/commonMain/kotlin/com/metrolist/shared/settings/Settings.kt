@@ -175,7 +175,9 @@ import com.metrolist.shared.constants.MatugenThemeKey
 import com.metrolist.shared.constants.MetroEasterEggUnlockedKey
 import com.metrolist.shared.constants.MidnightStyleV1Key
 import com.metrolist.shared.constants.MidnightStyleV2Key
+import com.metrolist.shared.constants.MidnightFriendsServerV1Key
 import com.metrolist.shared.constants.MidnightStyleV3Key
+import com.metrolist.shared.constants.PromptPlaylistDeviceIdKey
 import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
 import com.metrolist.shared.constants.MonochromePlayerControlsKey
 import com.metrolist.shared.constants.MultilineSongTitlesKey
@@ -339,6 +341,11 @@ class Settings(
             settings.putInt("playerBackgroundStyle", PlayerBackgroundStyle.LIQUID.ordinal)
             settings.putBoolean(MidnightStyleV3Key, true)
         }
+        // Installs from before the built-in server saved an empty address; point them at it so nobody types it.
+        if (!settings.getBoolean(MidnightFriendsServerV1Key, false)) {
+            if (settings.getString(FriendsServerUrlKey, "").isBlank()) settings.putString(FriendsServerUrlKey, DEFAULT_FRIENDS_SERVER_URL)
+            settings.putBoolean(MidnightFriendsServerV1Key, true)
+        }
         settings.removeExisting(
             PromptContinuePlaybackKey,
             "keepScreenOn",
@@ -478,6 +485,7 @@ class Settings(
     var liquidFlowBlobs by preference(LiquidFlowBlobsKey, true)
     var smartShuffle by preference(SmartShuffleKey, true)
     var friendsServerUrl by preference(FriendsServerUrlKey, DEFAULT_FRIENDS_SERVER_URL)
+    var promptPlaylistDeviceId by preference(PromptPlaylistDeviceIdKey, "")
     var friendsGroupId by preference(FriendsGroupIdKey, "")
     var friendsMemberId by preference(FriendsMemberIdKey, "")
     var friendsToken by preference(FriendsTokenKey, "")

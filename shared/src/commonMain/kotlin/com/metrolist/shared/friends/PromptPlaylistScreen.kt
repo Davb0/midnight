@@ -81,10 +81,8 @@ import com.metrolist.shared.generated.resources.prompt_playlist_intro
 import com.metrolist.shared.generated.resources.prompt_playlist_make
 import com.metrolist.shared.generated.resources.prompt_playlist_matching
 import com.metrolist.shared.generated.resources.prompt_playlist_missing
-import com.metrolist.shared.generated.resources.prompt_playlist_needs_group
 import com.metrolist.shared.generated.resources.prompt_playlist_none_found
 import com.metrolist.shared.generated.resources.prompt_playlist_open
-import com.metrolist.shared.generated.resources.prompt_playlist_open_friends
 import com.metrolist.shared.generated.resources.prompt_playlist_remaining
 import com.metrolist.shared.generated.resources.prompt_playlist_save
 import com.metrolist.shared.generated.resources.prompt_playlist_thinking
@@ -136,7 +134,6 @@ fun PromptPlaylistScreen(
     database: MusicDatabase,
     playbackController: PlaybackController?,
     onBack: () -> Unit,
-    onOpenFriends: () -> Unit,
     onOpenPlaylist: (id: String, name: String) -> Unit,
     modifier: Modifier = Modifier,
     bottomContentPadding: Dp = 0.dp,
@@ -151,19 +148,7 @@ fun PromptPlaylistScreen(
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
         )
-        if (FriendsClient.isMember) {
-            PromptPlaylistContent(database, playbackController, onOpenPlaylist, bottomContentPadding)
-        } else {
-            Column(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Text(stringResource(Res.string.prompt_playlist_needs_group), style = MaterialTheme.typography.bodyLarge)
-                Button(onClick = onOpenFriends, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                    Text(stringResource(Res.string.prompt_playlist_open_friends))
-                }
-            }
-        }
+        PromptPlaylistContent(database, playbackController, onOpenPlaylist, bottomContentPadding)
     }
 }
 
