@@ -216,6 +216,8 @@ import com.metrolist.shared.storage.isAvailableDownload
 import com.metrolist.shared.ui.TokenLoginScreen
 import com.metrolist.shared.ui.YouTubeSyncSnackbar
 import com.metrolist.shared.ui.components.AccountPopupDialog
+import com.metrolist.shared.ui.components.BrowseDestination
+import com.metrolist.shared.ui.components.BrowseGrid
 import com.metrolist.shared.ui.components.AlertDialog
 import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.COLLAPSED_ANCHOR
@@ -1374,6 +1376,15 @@ fun MobileApp(
                                     onAlbumPlay = ::playAlbum,
                                     contentPadding = PaddingValues(bottom = playerContentPadding),
                                     modifier = Modifier.fillMaxSize().padding(routePadding),
+                                    title = stringResource(Res.string.search),
+                                    emptyFooter = {
+                                        BrowseGrid(onOpen = { destination ->
+                                            when (destination) {
+                                                is BrowseDestination.YouTube -> open(MobileRoute.Browse(MobileBrowseDestination(destination.browseId, null, destination.title)))
+                                                BrowseDestination.PromptPlaylist -> open(MobileRoute.PromptPlaylist)
+                                            }
+                                        })
+                                    },
                                 )
                             }
 

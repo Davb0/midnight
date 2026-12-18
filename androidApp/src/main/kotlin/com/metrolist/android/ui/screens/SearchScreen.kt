@@ -97,6 +97,7 @@ import com.metrolist.shared.generated.resources.play_playlist
 import com.metrolist.shared.generated.resources.playlist_link
 import com.metrolist.shared.generated.resources.recognize_music
 import com.metrolist.shared.generated.resources.remove_from_speed_dial
+import com.metrolist.shared.generated.resources.search
 import com.metrolist.shared.generated.resources.search_history_removal_failed
 import com.metrolist.shared.generated.resources.share
 import com.metrolist.shared.generated.resources.share_podcast
@@ -119,6 +120,8 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.components.BrowseDestination
+import com.metrolist.shared.ui.components.BrowseGrid
 import com.metrolist.shared.ui.components.CollectionPreviews
 import com.metrolist.shared.ui.components.Material3MenuGroup
 import com.metrolist.shared.ui.components.Material3MenuItemData
@@ -566,6 +569,16 @@ fun SearchScreen(
                         focusRequester = focusRequester,
                         searchBarEndPadding = searchBarEndPadding,
                         modifier = Modifier.fillMaxSize(),
+                        title = stringResource(Res.string.search),
+                        emptyFooter = {
+                            BrowseGrid(onOpen = { destination ->
+                                dismissKeyboardAndFocus()
+                                when (destination) {
+                                    is BrowseDestination.YouTube -> navigator.navigate(Screen.Browse(destination.browseId, title = destination.title))
+                                    BrowseDestination.PromptPlaylist -> navigator.navigate(Screen.PromptPlaylist)
+                                }
+                            })
+                        },
                     )
                 }
             }

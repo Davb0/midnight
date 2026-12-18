@@ -19,6 +19,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -83,6 +84,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.key
@@ -103,6 +105,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
+import androidx.compose.ui.unit.sp
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.playlistimport.PlaylistImportProgressIndicator
 import com.metrolist.shared.ui.LocalIsTv
@@ -972,18 +975,30 @@ private fun SettingsRootGroup(
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = group.title,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.Medium,
-            modifier = Modifier.padding(start = 16.dp, end = 32.dp, top = 8.dp, bottom = 12.dp),
+            text = group.title.uppercase(),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.7.sp,
+            modifier = Modifier.padding(start = 30.dp, end = 32.dp, top = 8.dp, bottom = 8.dp),
         )
+        // Midnight: each group is one frosted card with thin dividers, as in the settings design.
+        val glass = MaterialTheme.colorScheme.onSurface
+        val cardShape = RoundedCornerShape(20.dp)
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .clip(cardShape)
+                    .background(glass.copy(alpha = 0.06f))
+                    .border(1.dp, glass.copy(alpha = 0.08f), cardShape),
         ) {
             group.pages.forEachIndexed { index, pageId ->
                 registry[pageId]?.let { page ->
+                    if (index > 0) {
+                        Box(Modifier.fillMaxWidth().padding(start = 62.dp).height(1.dp).background(glass.copy(alpha = 0.06f)))
+                    }
                     SettingsNavigationRow(
                         title = page.title,
                         subtitle = page.subtitle,
@@ -992,6 +1007,7 @@ private fun SettingsRootGroup(
                         first = index == 0,
                         last = index == group.pages.lastIndex,
                         onClick = { onPageSelected(pageId) },
+                        inGlassCard = true,
                     )
                 }
             }
@@ -1016,39 +1032,53 @@ internal fun SettingsNavigationRow(
         Icon(MetrolistIcons.Outlined.ChevronRight, null, tint = iconTint ?: MaterialTheme.colorScheme.onSurfaceVariant)
     },
     focusModifier: @Composable (Shape) -> Modifier = { Modifier },
+    inGlassCard: Boolean = false,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    val shape = segmentedGroupShape(first, last, pressed)
+    val shape = if (inGlassCard) RectangleShape else segmentedGroupShape(first, last, pressed)
     val containerColor by animateColorAsState(
-        if (pressed) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
+        when {
+            inGlassCard && pressed -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
+            inGlassCard -> Color.Transparent
+            pressed -> MaterialTheme.colorScheme.surfaceContainerHighest
+            else -> MaterialTheme.colorScheme.surfaceContainer
+        },
         label = "settingsRootRow",
     )
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
-                .heightIn(min = 72.dp)
+                .heightIn(min = if (inGlassCard) 60.dp else 72.dp)
                 .then(focusModifier(shape))
                 .clip(shape)
                 .background(containerColor)
                 .focusOutline(shape)
                 .clickable(interactionSource = interactionSource, indication = ripple(), onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 16.dp),
+                .padding(horizontal = 14.dp, vertical = if (inGlassCard) 10.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val resolvedIconTint = iconTint ?: MaterialTheme.colorScheme.onSurfaceVariant
+        val resolvedIconTint = if (inGlassCard) MaterialTheme.colorScheme.onSurface else iconTint ?: MaterialTheme.colorScheme.onSurfaceVariant
         Box(
-            modifier = Modifier.size(iconSize + 8.dp),
+            modifier =
+                if (inGlassCard) {
+                    Modifier
+                        .size(32.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
+                } else {
+                    Modifier.size(iconSize + 8.dp)
+                },
             contentAlignment = Alignment.Center,
         ) {
             if (customIcon != null) {
                 customIcon(resolvedIconTint)
             } else {
-                Icon(icon, null, tint = resolvedIconTint, modifier = Modifier.size(iconSize))
+                Icon(icon, null, tint = resolvedIconTint, modifier = Modifier.size(if (inGlassCard) 18.dp else iconSize))
             }
         }
-        Spacer(Modifier.width(16.dp))
+        Spacer(Modifier.width(if (inGlassCard) 14.dp else 16.dp))
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 title,

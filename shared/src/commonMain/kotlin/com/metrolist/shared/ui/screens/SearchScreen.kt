@@ -7,6 +7,7 @@
 
 package com.metrolist.shared.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -132,6 +133,8 @@ fun SearchScreen(
     showSearchBar: Boolean = true,
     searchBarEndPadding: Dp = 0.dp,
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
+    title: String? = null,
+    emptyFooter: (@Composable () -> Unit)? = null,
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -155,6 +158,14 @@ fun SearchScreen(
             val isWide = maxWidth.widthBreakpoint >= AdaptiveWidthBreakpoint.MEDIUM
 
             Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (title != null && !isQuerySubmitted && !isWide) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
+                    )
+                }
                 if (showSearchBar) {
                     Box(
                         modifier = Modifier.fillMaxWidth().padding(end = searchBarEndPadding),
@@ -214,6 +225,7 @@ fun SearchScreen(
                     contentPadding = contentPadding,
                     modifier = Modifier.weight(1f),
                     onAlbumPlay = onAlbumPlay,
+                    emptyFooter = emptyFooter,
                 )
             }
         }
@@ -275,12 +287,15 @@ fun SearchBar(
         val isWide = maxWidth > 480.dp
 
         if (!isWide && !isTv) {
+            // Midnight: a frosted glass field, as in the search design.
+            val glass = MaterialTheme.colorScheme.onSurface
             val searchBarColors =
                 SearchBarDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    containerColor = glass.copy(alpha = 0.08f),
                 )
             Surface(
-                shape = SearchBarDefaults.inputFieldShape,
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.dp, glass.copy(alpha = 0.08f)),
                 content = {
                     SearchBarDefaults.InputField(
                         textFieldState = textFieldState,

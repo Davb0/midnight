@@ -258,6 +258,7 @@ fun SearchContent(
     onMixClick: (YTItem) -> Unit = {},
     itemContainer: @Composable (YTItem, @Composable () -> Unit) -> Unit = { _, content -> content() },
     onAlbumPlay: ((AlbumItem) -> Unit)? = null,
+    emptyFooter: (@Composable () -> Unit)? = null,
 ) {
     val query = uiState.query
     val isQuerySubmitted = uiState.isQuerySubmitted
@@ -307,6 +308,7 @@ fun SearchContent(
                             text = text,
                             bottomContentPadding = contentPadding.calculateBottomPadding(),
                             isWide = isWide,
+                            footer = emptyFooter,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
@@ -374,6 +376,7 @@ private fun SearchEmptyState(
     text: SearchContentText,
     bottomContentPadding: Dp = 0.dp,
     isWide: Boolean = false,
+    footer: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     var historyItemToRemove by remember { mutableStateOf<String?>(null) }
@@ -548,7 +551,7 @@ private fun SearchEmptyState(
                     }
                 }
             }
-        } else if (recentSearchItems.isEmpty()) {
+        } else if (recentSearchItems.isEmpty() && footer == null) {
             item {
                 Box(
                     modifier = Modifier.fillParentMaxSize(),
@@ -563,6 +566,9 @@ private fun SearchEmptyState(
                     )
                 }
             }
+        }
+        if (footer != null) {
+            item("midnight_browse") { footer() }
         }
     }
 }
@@ -581,8 +587,8 @@ private fun RecentSectionTitle(
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.headlineMediumEmphasized,
-            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f),
         )
         if (clearing) {

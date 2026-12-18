@@ -242,6 +242,8 @@ import com.metrolist.shared.ui.components.classicPlayerControlContentColor
 import com.metrolist.shared.ui.components.focusOutline
 import com.metrolist.shared.ui.components.formatSleepTimerRemaining
 import com.metrolist.shared.ui.components.hasPreviousTrack
+import com.metrolist.shared.ui.components.UpNextBar
+import com.metrolist.shared.ui.components.UpNextBarSpace
 import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.components.isLightPlayerAppTheme
 import com.metrolist.shared.ui.components.lyrics.LocalCompactPlayerLyrics
@@ -1327,11 +1329,13 @@ fun PlayerScreen(
                 )
             // Without the TV drag handle, the bottom controls with the moved actions fit the plain peek height.
             val usesCompactQueuePeek = playerActionsAtBottom && !isTv
+            // Midnight: the classic player keeps an "Up next" bar under its action pills.
+            val upNextSpace = if (playerType == PlayerType.CLASSIC && !useLandscapeLayout && !isTv) UpNextBarSpace else 0.dp
             val queueCollapsedBound =
                 when {
                     useLandscapeLayout -> 0.dp
                     usesCompactQueuePeek -> QueuePeekHeight + navigationBarBottomPadding
-                    else -> QueuePeekHeight + 16.dp + navigationBarBottomPadding
+                    else -> QueuePeekHeight + 16.dp + navigationBarBottomPadding + upNextSpace
                 } + 1.dp
             val queueSheetState =
                 rememberBottomSheetState(
@@ -3031,7 +3035,7 @@ fun PlayerScreen(
                                                 when {
                                                     compactLyrics -> queueCollapsedBound - navigationBarBottomPadding
                                                     usesCompactQueuePeek -> QueuePeekHeight
-                                                    else -> QueuePeekHeight + 32.dp
+                                                    else -> QueuePeekHeight + 32.dp + upNextSpace
                                                 },
                                             ),
                                     )
@@ -3086,37 +3090,54 @@ fun PlayerScreen(
                                     // The collapsed bar sits on the player backdrop, not the sheet surface.
                                     PlayerControlColors(darkBackdrop = playerColorScheme.surface.luminance() < 0.5f) {
                                         if (playerType == PlayerType.CLASSIC) {
-                                            VintageClassicBottomBar(
-                                                queueText = stringResource(Res.string.queue),
-                                                sleepTimerText = stringResource(Res.string.sleep_timer),
-                                                sleepTimerRemaining =
-                                                    sleepTimerState.remainingMs
-                                                        ?.takeIf { sleepTimerState.isActive }
-                                                        ?.let(::formatSleepTimerRemaining),
-                                                isSleepTimerEnabled = sleepTimerState.isActive,
-                                                sleepTimerDescription = sleepTimerContentDescription(sleepTimerState),
-                                                onSleepTimerClick =
-                                                    if (!isListenTogetherGuest) {
-                                                        {
-                                                            hapticManager.perform(HapticEvent.PRESS)
-                                                            showSleepTimerDialog = true
-                                                        }
-                                                    } else {
-                                                        null
+                                            Column(Modifier.fillMaxWidth()) {
+                                                VintageClassicBottomBar(
+                                                    queueText = stringResource(Res.string.queue),
+                                                    sleepTimerText = stringResource(Res.string.sleep_timer),
+                                                    sleepTimerRemaining =
+                                                        sleepTimerState.remainingMs
+                                                            ?.takeIf { sleepTimerState.isActive }
+                                                            ?.let(::formatSleepTimerRemaining),
+                                                    isSleepTimerEnabled = sleepTimerState.isActive,
+                                                    sleepTimerDescription = sleepTimerContentDescription(sleepTimerState),
+                                                    onSleepTimerClick =
+                                                        if (!isListenTogetherGuest) {
+                                                            {
+                                                                hapticManager.perform(HapticEvent.PRESS)
+                                                                showSleepTimerDialog = true
+                                                            }
+                                                        } else {
+                                                            null
+                                                        },
+                                                    lyricsText = stringResource(Res.string.lyrics),
+                                                    onQueueClick = {
+                                                        hapticManager.perform(HapticEvent.PRESS)
+                                                        openQueueSheet()
                                                     },
-                                                lyricsText = stringResource(Res.string.lyrics),
-                                                onQueueClick = {
-                                                    hapticManager.perform(HapticEvent.PRESS)
-                                                    openQueueSheet()
-                                                },
-                                                onLyricsClick = {
-                                                    hapticManager.toggle(!uiState.isLyricsVisible)
-                                                    viewModel.setLyricsVisible(!uiState.isLyricsVisible)
-                                                },
-                                                iconColor = playerAccentContentColor(),
-                                                labelColor = playerControlContentColor(),
-                                                modifier = Modifier.padding(bottom = navigationBarBottomPadding),
-                                            )
+                                                    onLyricsClick = {
+                                                        hapticManager.toggle(!uiState.isLyricsVisible)
+                                                        viewModel.setLyricsVisible(!uiState.isLyricsVisible)
+                                                    },
+                                                    iconColor = playerAccentContentColor(),
+                                                    labelColor = playerControlContentColor(),
+                                                    modifier = if (upNextSpace > 0.dp) Modifier else Modifier.padding(bottom = navigationBarBottomPadding),
+                                                )
+                                                if (upNextSpace > 0.dp) {
+                                                    Box(Modifier.fillMaxWidth().height(upNextSpace)) {
+                                                        UpNextBar(
+                                                            title = nextSong?.title,
+                                                            artists = nextSong?.artists,
+                                                            thumbnail = nextSong?.thumbnail,
+                                                            contentColor = playerControlContentColor(),
+                                                            onClick = {
+                                                                hapticManager.perform(HapticEvent.PRESS)
+                                                                openQueueSheet()
+                                                            },
+                                                        )
+                                                    }
+                                                    Spacer(Modifier.height(navigationBarBottomPadding))
+                                                }
+                                            }
                                         } else {
                                             PlayerBottomControls(
                                                 sleepTimerState = sleepTimerState,
